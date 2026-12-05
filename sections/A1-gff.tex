@@ -1,0 +1,126 @@
+\section{Gaussian, GMC and dual technical inputs}\label{app:gff}
+
+\subsection{Normalized GMC and Borel recovery}
+Let \(\mathscr R\) be the measurable field-recovery map of Berestycki--Sheffield--Sun \cite[Theorem 1.1]{BSS23}.  On a common full-measure set,
+\[
+ \mathscr R(M_\phi)=\phi
+\]
+with the chosen constant-mode convention.
+
+\begin{lemma}[A Borel normalized-field chart]\label{lem:borel-chart}
+There are a Borel set \(\Omega_0\subset\Phi_0\) with \(\mu(\Omega_0)=1\) and a Borel set \(\mathcal Y_1\subset\cP(\Lambda)\) such that
+\[
+ \cB:\Omega_0\longrightarrow\mathcal Y_1
+\]
+is a Borel bijection with Borel inverse.  The inverse is \(\mathcal U(B)=\mathscr R(B)-\overline{\mathscr R(B)}\), where the bar denotes spatial mean.
+\end{lemma}
+
+\begin{proof}
+Constant-shift covariance gives
+\[
+ \cB(\phi_0)=M_{\phi_0-\frac12\log W(\phi_0)}.
+\]
+To justify evaluation at this random shift, use the recovery theorem on the zero-mode product space together with the exact equivariance \(\mathscr R(e^{2c}M)=\mathscr R(M)+c\).  Shift invariance of \(du\otimes\mu\) allows the exceptional set to be chosen along the entire zero-mode orbit, so on a common \(\mu\)-full-measure set the pointwise identity
+\(\mathscr R(M_{\phi_0+c})=\phi_0+c\) holds throughout that orbit.  This is a pointwise substitution into a common identity, not selection of a different null set for a single random constant.  Consequently,
+\[
+ \mathscr R(\cB(\phi_0))=\phi_0-\tfrac12\log W(\phi_0).
+\]
+Subtracting the spatial mean recovers \(\phi_0\).  Intersect the GMC and recovery full-measure sets to obtain a Borel \(\Omega_0\) on which the identities hold pointwise, and set \(\mathcal Y_1=\cB(\Omega_0)\).
+
+If \(\cB(\phi_0)=\cB(\psi_0)\) on \(\Omega_0\), applying \(\mathcal U\) gives \(\phi_0=\psi_0\).  Thus \(\cB\) is injective and surjective onto \(\mathcal Y_1\).  An injective Borel map between standard Borel spaces has Borel image and Borel inverse \cite[Theorem 6.8.6]{Bogachev98}.
+\end{proof}
+
+Consequently, for every nonnegative Borel \(F\), and for signed \(F\) whenever either side is integrable,
+\begin{equation}\label{eq:pushforward}
+ \int F(B)\,\rho_1(\dd B)=\int F(\cB(\phi_0))\,\mu(\dd\phi_0).
+\end{equation}
+There is no factor \(1/2\) because this identity uses \(\rho_1\), not \(\fm_1\).
+
+\subsection{Gaussian IBP and normalized directional derivatives}
+For \(B=\cB(\phi_0)\), the representative \(\Psi=\phi_0-\tfrac12\log W(\phi_0)\) satisfies
+\[
+ \Delta\Psi=\Delta\phi_0,
+ \qquad \omega_0(f\Delta\Psi)=\phi_0(\Delta f).
+\]
+Thus the first-order part of \eqref{eq:shape-generator} is a Gaussian linear-coordinate functional.
+
+\begin{lemma}[Two identities]\label{lem:ibp-identities}
+Let \(\bar f=\omega_0(f)/\omega_0(1)\).  For sufficiently regular \(H\),
+\begin{equation}\label{eq:gff-ibp}
+ \int H(\phi_0)\phi_0(\Delta f)\,\mu(\dd\phi_0)
+ =-\frac{\sigma^2}{2}\int D_fH(\phi_0)\,\mu(\dd\phi_0)
+\end{equation}
+whenever \(H\) is invariant under constant-field shifts.  Moreover, for smooth \(g,h\),
+\begin{equation}\label{eq:directional-B}
+ D_hB(g)=2\Cov_B(g,h).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Gaussian integration by parts with covariance \(K\) gives
+\(\int H\phi_0(g)\,\dd\mu=\int D_{Kg}H\,\dd\mu\) \cite[Lemma 2.4]{DS22}.  Since
+\[
+ (-\Delta)^{-1}\Delta f=-(f-\bar f),
+ \qquad K\Delta f=-\frac{\sigma^2}{2}(f-\bar f),
+\]
+we obtain \(\int H\phi_0(\Delta f)\,\dd\mu=-(\sigma^2/2)\int D_{f-\bar f}H\,\dd\mu\).  Constant-shift invariance gives \(D_{\bar f\bone}H=0\).  For \eqref{eq:directional-B}, differentiate
+\[
+ B_{\phi_0+th}(g)=\frac{M_{\phi_0}(ge^{2th})}{M_{\phi_0}(e^{2th})}
+\]
+at \(t=0\).
+\end{proof}
+
+For cylinder functions, \(B(f_i)\) lies in \([\min f_i,\max f_i]\), so derivatives of the finite-dimensional profile are bounded on the actual coordinate range.  Gaussian linear coordinates have all moments, and Cauchy--Schwarz gives \(|\Cov_B(f_i,g_k)|\le\|f_i\|_\infty\|g_k\|_\infty\), justifying the finite-sum and integration interchanges below.
+
+\subsection{The zero-mean identity}
+\begin{theorem}\label{thm:app-zero-mean}
+For every cylinder \(F\), \(\int\cG F\dd\rho_1=0\).
+\end{theorem}
+
+\begin{proof}
+Let \(H_i=q_i\circ\cB\).  By \eqref{eq:directional-B},
+\[
+ D_{f_i}H_i=2\sum_jq_{ij}\Cov_B(f_i,f_j).
+\]
+Applying \eqref{eq:gff-ibp} and including the drift coefficient \(2\) gives
+\[
+ 2\sum_i\int H_i\phi_0(\Delta f_i)\,\dd\mu
+ =-2\sigma^2\int\sum_{i,j}q_{ij}\Cov_B(f_i,f_j)\,\dd\rho_1 .
+\]
+The integrated It\^o second-order term is the same expression with coefficient \(+2\sigma^2\), so their sum is zero.
+\end{proof}
+
+\subsection{The full symmetry identity}
+\begin{theorem}\label{thm:app-symmetry}
+For all cylinder \(F,G\),
+\[
+ \int(\cG F)G\,\dd\rho_1
+ =-2\sigma^2\int\Cov_B(\nabla_BF,\nabla_BG)\,\dd\rho_1
+ =-\fE(F,G).
+\]
+\end{theorem}
+
+\begin{proof}
+Write \(F=q(B(f_1),\ldots,B(f_n))\), \(G=r(B(g_1),\ldots,B(g_m))\), and apply Lemma~\ref{lem:ibp-identities} to \(H_i=q_iG\).  The product rule gives
+\[
+ D_{f_i}(q_iG)=2G\sum_jq_{ij}\Cov_B(f_i,f_j)
+ +2q_i\sum_kr_k\Cov_B(f_i,g_k).
+\]
+The drift and It\^o second-order blocks cancel, leaving
+\[
+ \int(\cG F)G\,\dd\rho_1
+ =-2\sigma^2\int\sum_{i,k}q_ir_k\Cov_B(f_i,g_k)\,\dd\rho_1
+ =-\fE(F,G).
+\]
+Taking \(G=\bone\) recovers Theorem~\ref{thm:app-zero-mean}.
+\end{proof}
+
+Because the cylinder algebra is a form core, the identity against \(G\) extends to all \(G\in D(\fE)\).
+
+\subsection{Why zero integral alone is insufficient}
+\label{app:zero-integral-counterexamples}
+\begin{remark}[Zero integral alone cannot remove a drift]\label{rem:g4-counterexamples}
+On \(\mathbb S^1\), \(\mathcal D=\dd/\dd\theta\) has zero integral against Lebesgue measure but is nonzero.  Likewise, spatial translation on the torus induces a derivation \(\mathcal D_{\mathrm{tr}}\) on shape cylinders with zero \(\rho_1\)-integral.  It cannot vanish identically: otherwise Borel recovery would make the zero-mean GFF translation invariant, contradicting the positive variance of a nonconstant Fourier coordinate.  Thus zero integral and Leibniz's rule do not replace the symmetry calculation.
+\end{remark}
+
+\input{sections/A1-gap-inputs}

@@ -1,0 +1,141 @@
+\section{Numerical checks}\label{app:numerics}
+The computations below are finite-spectral, finite-sample checks.  They are not proofs of continuum convergence, stationarity, mixing, or any empirical market claim.
+
+\subsection{Radial clock sanity check}\label{app:num-clock}
+Figure \ref{fig:clock} uses \(\lambda=0\), \(\sigma=0.7\), and directly simulates \(Y_s=-2\sigma^2s+2\sigma W_s\).  The tail integral \(\tau-\Theta_s=\int_s^\infty e^{Y_u}\dd u\) is evaluated stably on a logarithmic scale.  At \(s=80\), 500 independent paths give sample mean \(0.985\), median \(0.979\), and 5\%--95\% quantiles \([0.744,1.262]\) for
+\[
+ \frac{-\log(\tau-\Theta_s)}{2\sigma^2s}.
+\]
+The dispersion is compatible with remaining \(W_s/\sqrt s\)-scale fluctuations.  The analytic proof of Theorem \ref{thm:clock} does not depend on this simulation.
+
+\subsection{Generator zero-mean test}\label{app:num-n3}
+The test uses a flat unit torus, an \(N\times N\) spectral grid, exact removal of the zero mode, \(\sigma=0.7\), and Wick-normalized GMC.  The test functions are
+\[
+ f(x,y)=\cos(2\pi x),\qquad g(x,y)=\cos(2\pi(x+y)).
+\]
+For each \(N\), \(10^4\) independent GFF samples are used.  Intervals are 95\% percentile-bootstrap intervals from 5000 resamples.  The three functionals are
+\[
+ F_1=B(f)B(g),\qquad F_2=B(f)^2,\qquad F_3=e^{B(f)}.
+\]
+
+\begin{table}[htbp]
+\centering
+\caption{Sample means of \(\mathcal GF\), with columns \(N=64,128,256\).  The isolated positive \(F_1\) interval at \(N=256\) is discussed below and was not reproduced in an independent 50,000-sample rerun.}
+\scriptsize
+\begin{tabular}{@{}L{.18\linewidth}L{.26\linewidth}L{.45\linewidth}@{}}
+\toprule
+Functional & Means & Bootstrap 95\% intervals\\
+\midrule
+\(F_1\) & \(0.002627,\,-0.004226,\,0.023488\) & \([-0.017765,0.022538]\); \([-0.023967,0.016548]\); \([0.003044,0.043246]\)\\
+\(F_2\) & \(0.006128,\,-0.002042,\,0.012324\) & \([-0.020844,0.032910]\); \([-0.028973,0.024584]\); \([-0.013813,0.038316]\)\\
+\(F_3\) & \(-0.061889,\,0.007447,\,-0.023092\) & \([-0.148595,0.024551]\); \([-0.080085,0.096283]\); \([-0.108089,0.061569]\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The \(N=256\) minus \(N=64\) mean differences are \(0.020862\), \(0.006196\), and \(0.038797\), with respective intervals \([-0.007311,0.048753]\), \([-0.030468,0.044186]\), and \([-0.085040,0.159557]\).  All three contain zero.  Sample standard deviations do not grow with \(N\): their ranges are \(1.030\)--\(1.049\), \(1.316\)--\(1.362\), and \(4.433\)--\(4.474\).
+
+An independent sample of \(50{,}000\) fields, targeting only the isolated \(F_1,N=256\) cell, gave mean \(0.0012568\), Monte Carlo standard error \(0.0046150\), and 95\% interval \([-0.0079236,0.0104990]\).  Its raw two-sided \(p\)-value was \(0.78536\), so the isolated significance was not reproduced.  Separately, the nine exploratory functional--grid tests in the original experiment formed the family used for the reported Bonferroni and Holm adjustments, which gave adjusted \(p=1\).  No additional multiple-comparison adjustment is claimed for the single prespecified rerun.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.94\linewidth]{figures/fig-n3-mean.png}
+\caption{Generator zero-mean checks.  These are finite-sample diagnostics, including the isolated \(N=256\) interval discussed in the text.}
+\label{fig:n3}
+\end{figure}
+
+\subsection{Symmetry and drift-mismatch test}\label{app:num-n4}
+With \(h(x,y)=\cos(2\pi y)\), the four pairings are
+\[
+\begin{gathered}
+ \Pi_1=(B(f),B(g)^2),\qquad \Pi_2=(B(f)B(g),B(f+h)),\\
+ \Pi_3=(B(f)^2,e^{B(f)}),\qquad \Pi_4=(B(f),B(f)B(g)).
+\end{gathered}
+\]
+The statistic is the empirical symmetry discrepancy \(\widehat\Delta\).  Under the correct drift, each grid uses an independent \(10^4\)-sample and 5000 bootstrap resamples, and all 12 pairing--grid intervals contain zero.  The figure displays raw discrepancy values, not normalized effect sizes or rejection frequencies.
+
+The archived metadata needed to define independent mismatch replicates and their rejection-counting rule are not included in this version.  We therefore do not report numerical rejection probabilities or a population-power table.  Only the following displayed mismatch analysis is reported.  For \(\Pi_3\), at \(N=64,128,256\), the estimates are \(-0.085687\), \(-0.103628\), and \(-0.110176\), with respective 95\% intervals
+\[
+ [-0.115563,-0.056295],\quad [-0.133699,-0.073214],\quad [-0.140057,-0.080510],
+\]
+all excluding zero.  In the displayed analysis for \(\Pi_1,\Pi_2,\Pi_4\), the corresponding intervals contain zero.  These intervals are not treated as a complete replicate family from which a rejection frequency could be computed.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.96\linewidth]{figures/fig-n4-diagnostics.png}
+\caption{Symmetry and drift-mismatch diagnostics for the displayed finite-resampling analysis.  No population-power estimate is inferred from this figure.}
+\label{fig:n4}
+\end{figure}
+
+\noindent\textbf{Power limitation.}  The correct-drift results are consistent with the generator's symmetry, but \(\Pi_1,\Pi_2,\Pi_4\) have little demonstrated ability to detect the tested drift error.  Their passing intervals are weak evidence and do not validate the drift coefficient.  The nonlinear exponential pairing \(\Pi_3\), or another pairing with demonstrated power, is necessary for that purpose.
+
+\clearpage
+\subsection{Normalized cell-mass skewness}\label{app:num-skewness}
+This experiment directly samples finite spectral approximations to the invariant shape law; it does not simulate the diffusion.  On the unit flat torus, let \(\phi_N\) be the zero-mean Gaussian field on an \(N\times N\) grid whose nonzero Fourier modes have covariance \((\sigma^2/2)(-\Delta)^{-1}\), with
+\[
+ \sigma=\sqrt\pi\,\gamma,\qquad v_N=\Var\phi_N(x).
+\]
+The grid-constant Wick weights are \(w_N(x)=\exp(2\phi_N(x)-2v_N)\), where \(x\in\mathbb G_N=\{0,\ldots,N-1\}^2\).  For an index set \(I\subset\mathbb G_N\), define
+\[
+ B_N(I)=\frac{\sum_{x\in I}w_N(x)}{\sum_{y\in\mathbb G_N}w_N(y)}.
+\]
+The continuum targets remain the open sets
+\[
+ D_R=(0,3/4)\times(0,2/3),\qquad D_S=(0,1/2)\times(0,1),
+\]
+but the numerical sums use the corresponding half-open pixel index sets
+\[
+ I_{N,R}=\{(i,j):0\le i<3N/4,\ 0\le j<2N/3\},
+ \qquad
+ I_{N,S}=\{(i,j):0\le i<N/2,\ 0\le j<N\}.
+\]
+Every \(N\in\{72,144,288\}\) is divisible by \(12\), so each index set contains exactly \(N^2/2\) grid cells.  This convention avoids dropping the zero-index boundary, as the strict condition \(x/N\in D_R\) would do.  For each fixed continuum boundary \(b\) used here, \(\mathbb E[M(b)]=\omega_0(b)=0\).  Since \(M(b)\ge0\), it follows that \(M(b)=0\) almost surely.  This uses the expectation measure of GMC for a fixed boundary, not a general assertion about arbitrary Lebesgue-null sets.  A half-torus translation maps \(I_{N,S}\) to its complement, whereas \(I_{N,R}\) discretizes the target rectangle in Problem~\ref{prob:stylised-dispersion}.
+
+For each sampled field, evaluate \(X_{N,u}=B_N(I_{N,R}+u)\) at all \(N^2\) grid translations \(u\), modulo \(N\), and form
+\[
+ m_{j,N}=N^{-2}\sum_u(X_{N,u}-\tfrac12)^j,
+ \qquad j=2,3.
+\]
+For each of the 12 parameter--grid configurations, the point estimates use \(5{,}000\) independent fields:
+\[
+ \widehat m_{2,N}=\frac1{5000}\sum_{r=1}^{5000}m_{2,N}^{(r)},\qquad
+ \widehat\kappa_{3,N}=\frac1{5000}\sum_{r=1}^{5000}m_{3,N}^{(r)},\qquad
+ \widehat s_N=\frac{\widehat\kappa_{3,N}}{\widehat m_{2,N}^{3/2}}.
+\]
+Translation invariance makes the within-field average a Rao--Blackwell variance reduction; translations are not treated as independent samples.  The 95\% intervals are pointwise percentile-bootstrap intervals from \(2{,}000\) resamples of independent fields, not simultaneous bands.  The tested parameters are \(\gamma=0.4,0.8,1.2,1.6\), with independent samples on each grid.
+
+\begin{table}[htbp]
+\centering
+\caption{Estimates for the rectangle at \(N=288\).  Intervals are 95\% percentile-bootstrap intervals over independent fields.}
+\label{tab:cell-skewness}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+\(\gamma\) & \(\widehat\kappa_{3,N}\) & 95\% interval & \(\widehat s_N\) & 95\% interval\\
+\midrule
+0.4 & \(1.20944\times10^{-5}\) & \([9.45867\times10^{-6},\,1.49395\times10^{-5}]\) & 0.04863 & \([0.03814,\,0.05964]\)\\
+0.8 & \(1.15563\times10^{-4}\) & \([9.98375\times10^{-5},\,1.31705\times10^{-4}]\) & 0.05376 & \([0.04661,\,0.06095]\)\\
+1.2 & \(2.87490\times10^{-4}\) & \([2.52904\times10^{-4},\,3.21152\times10^{-4}]\) & 0.03884 & \([0.03443,\,0.04333]\)\\
+1.6 & \(3.48075\times10^{-4}\) & \([3.03472\times10^{-4},\,3.89823\times10^{-4}]\) & 0.02055 & \([0.01798,\,0.02297]\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All 12 rectangle configurations have positive \(\widehat\kappa_{3,N}\), and every corresponding 95\% interval excludes zero.  Across \(N=72,144,288\), respectively, the estimates are \((1.378,1.231,1.209)\times10^{-5}\) for \(\gamma=0.4\); \((1.281,1.220,1.156)\times10^{-4}\) for \(\gamma=0.8\); \((2.746,2.627,2.875)\times10^{-4}\) for \(\gamma=1.2\); and \((3.380,3.238,3.481)\times10^{-4}\) for \(\gamma=1.6\).  The \(N=288\) minus \(N=72\) differences are
+\[
+ -1.690\times10^{-6},\qquad -1.249\times10^{-5},\qquad
+ 1.288\times10^{-5},\qquad 1.004\times10^{-5}
+\]
+in the same order.  The independent-bootstrap 95\% intervals for these third-moment differences, and for the corresponding standardized-skewness differences, all contain zero.  No significant grid variation is detected over the tested resolutions; this does not establish ultraviolet convergence or estimate its error magnitude.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.98\linewidth]{figures/fig-cell-skewness.png}
+\caption{Translation-averaged Monte Carlo results for the rectangle.  Error bars are pointwise 95\% percentile-bootstrap intervals over \(5{,}000\) independent fields.  The left panel is in \(10^{-4}\) units.}
+\label{fig:cell-skewness}
+\end{figure}
+
+As an exact symmetry control, the stripe estimates satisfy \(\max|\widehat\kappa_{3,N}(I_{N,S})|=6.50\times10^{-19}\) over all 12 configurations, consistent with the identity in law \(B_N(I_{N,S})\overset{\mathrm d}=1-B_N(I_{N,S})\).  The positive rectangle estimates are finite-spectral evidence only; they do not determine the continuum sign in Problem~\ref{prob:stylised-dispersion}, prove symmetry or asymmetry of the full law, or provide an empirical market conclusion.
+
+\noindent\textbf{Reproducibility limitation.}  Grid sizes, sample counts, bootstrap counts and interval constructions are reported above.  This version does not include the executable code, random seeds, library versions, radial-integration step, terminal truncation settings, or complete independent-replicate metadata.  The numerical results are therefore presented as diagnostics with limited independent verifiability, not as an archived reproducibility package.

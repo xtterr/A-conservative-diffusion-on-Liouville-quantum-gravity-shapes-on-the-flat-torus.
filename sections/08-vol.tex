@@ -1,0 +1,89 @@
+\section{Encoding and regularity obstructions}\label{sec:vol}
+
+This section opens the second part by specifying how a shape can be encoded as a market object and where that encoding fails at the white-noise limit.  It is a bridge from geometry to market notation, not an application result.  The explicit forecasting and pricing layers are deferred to Sections~\ref{sec:prediction} and \ref{sec:pricing}, with the additional modeling assumption P1 kept separate from the process theorems.
+
+\subsection{The encoding and its gauge freedom}\label{sec:vol-encoding}
+At a smooth, strictly positive level, the geometric-volatility ansatz is
+\begin{equation}\label{eq:vol-encoding}
+ A(\dd x)=\left(\frac{\sigma_{\mathrm{imp}}(x)}{\sigma_*}\right)^2\omega_0(\dd x),
+ \qquad
+ \phi=\log\frac{\sigma_{\mathrm{imp}}}{\sigma_*}.
+\end{equation}
+The area density is normalized implied \emph{variance}, not volatility itself.  Conversely, when an \(L^1\)-density \(\rho=\dd A/\dd\omega_0\) exists, \(\sigma_{\mathrm{imp}}=\sigma_*\sqrt\rho\).  This inverse formula is unavailable for a singular GMC state.
+
+The level--shape decomposition exposes a gauge freedom.  Multiplying all local implied variances by a constant \(V>0\) changes \(A\) to \(VB\) but leaves the shape \(B\) unchanged.  Thus \(\rho_1\) describes only relative normalized implied-variance area, not a pointwise volatility surface or a total-variance level.
+
+For the financial interpretation, \((k,\tau)\) parameterizes a finite quotation window.  Periodic identification is an analytic device for the flat-torus model, not an assertion that market quotations are periodic; forward, discounting, maturity units and boundary conventions belong to the observation layer.
+
+\subsection{No pointwise implied-volatility density in the white-noise limit}\label{sec:vol-regularity}
+\begin{proposition}[Regularity obstruction on the survival event]\label{prop:regularity}
+For each fixed \(t>0\) and quasi-every Dub\'edat--Shen initial condition, almost surely on \(\{t<\tau\}\), the area state \(A_t\) is nonzero and singular with respect to \(\omega_0\).  In particular, on that survival event there is almost surely no \(\rho_t\in L^1(\omega_0)\) for which
+\[
+ A_t(\dd x)=\rho_t(x)\omega_0(\dd x)
+ =\left(\frac{\sigma_{\mathrm{imp}}(t,x)}{\sigma_*}\right)^2\omega_0(\dd x).
+\]
+After extinction, \(A_t=0\) and no such positive-density interpretation is made.  Likewise, \(\rho_1\)-almost every normalized shape is singular with respect to \(\omega_0\).
+\end{proposition}
+
+\begin{proof}
+Subcritical GMC measures are almost surely singular \cite[Section 2]{RV14}, so the symmetrizing measure \(\fm_\lambda\) is concentrated on singular area measures.  For fixed \(t>0\), the living-state subprobability kernel \(\mathbb P_z(A_t\in\cdot,\ t<\tau)\) is absolutely continuous with respect to \(\fm_\lambda\) for quasi-every initial condition, in the Dub\'edat--Shen fixed-time marginal sense \cite[Theorem 1.2 and the following remark]{DS22}.  This gives singularity on \(\{t<\tau\}\).  Normalizing a singular nonzero measure by its finite positive mass preserves singularity, giving the statement for \(\rho_1\).
+\end{proof}
+
+The rigorous state is therefore a measure-valued normalized implied-variance area measure.  For \(t<\tau\), a fixed ultraviolet mollifier \(\varrho_\varepsilon\) defines the additional approximation
+\[
+ \rho_t^\varepsilon(x)=
+ \frac{A_t(\varrho_\varepsilon(x-\cdot))}{\omega_0(\varrho_\varepsilon)},
+ \qquad \sigma_{\mathrm{imp}}^\varepsilon=\sigma_*\sqrt{\rho_t^\varepsilon}.
+\]
+This is a new modeling layer, not a density of the continuum state.  It is smooth and strictly positive before extinction; the unconditioned area proxy vanishes after extinction.
+
+\subsection{Positivity is not absence of arbitrage}\label{sec:vol-arbitrage}
+\begin{proposition}[A finite-window smooth positive counterexample]\label{prop:positive-not-arbitrage}
+On a finite quotation window, even a smooth strictly positive conformal implied-volatility metric need not satisfy calendar no-arbitrage.
+\end{proposition}
+
+\begin{proof}
+Take, on a window containing maturities beyond \(1/2\),
+\[
+ \sigma_{\mathrm{imp}}(k,\tau)=\sigma_*e^{-\tau},
+ \qquad g=e^{-2\tau}g_0 .
+\]
+The metric is smooth and positive definite on the window.  With total implied variance \(w(k,\tau)=\tau\sigma_{\mathrm{imp}}^2(k,\tau)\),
+\[
+ \partial_\tau w
+ =\sigma_*^2e^{-2\tau}(1-2\tau)<0
+ \qquad(\tau>1/2).
+\]
+Calendar no-arbitrage requires total variance to be nondecreasing in maturity at fixed moneyness under the usual forward and discounting conventions \cite[Sections 2--4]{Roper10}.  The example violates that condition.  No periodic extension of this finite-window example is asserted.
+\end{proof}
+
+Butterfly no-arbitrage imposes convexity restrictions on call prices, not merely positivity \cite{Roper10,GJ14}.  Neither Ricci curvature, LCFT symmetry nor measure positivity supplies these inequalities.
+
+\subsection{What the model is a model of}\label{sec:vol-what}
+Let \(\cS\subset\cX_1\) be the set of probability measures with a smooth, strictly positive density with respect to \(\omega_0\).  Then \(\cS\) is dense in \(\cX_1\), while \(\rho_1(\cS)=0\) by Proposition~\ref{prop:regularity}.  For quasi-every Dub\'edat--Shen initial condition and each fixed \(t>0\), on \(\{t<\tau\}\) the normalized shape \(B_t=A_t/V_t\) is almost surely singular and hence does not belong to \(\cS\).  This is a fixed-time statement: neither a simultaneous-in-time assertion nor an entrance law from a prescribed smooth initial surface is claimed (see Section~\ref{sec:open-feller}).
+
+For every \(\varepsilon>0\) and every \(0\le t<\tau\),
+\[
+ \rho^\varepsilon_t(x)=\frac{A_t(\varrho_\varepsilon(x-\cdot))}{\omega_0(\varrho_\varepsilon)}
+ \in C^\infty(\Lambda),\qquad \rho^\varepsilon_t>0 .
+\]
+After extinction, the unconditioned area proxy vanishes.  For the conservative fixed-area shape diffusion, the corresponding strictly positive finite-resolution proxy is instead defined at every internal time.  The invariant model content is the family of pushforwards \((\rho_1^\varepsilon)_{\varepsilon>0}\), together with its scaling in \(\varepsilon\); the pointwise object disappears only in the continuum limit.
+
+Three ingredients a financial model still needs are the level \(V\), the resolution \(\varepsilon\), and a pricing map.  The geometry selects no such map; Section~\ref{sec:pricing} adds one explicitly under P1.  No Markov claim is made for a finite-dimensional or otherwise non-injective observation of the resolved field; the process results used here concern the full measure-valued fixed-area state.
+
+\subsection{Why the fixed-area diffusion is not a path conditioning of SRF}\label{sec:vol-conditioning}
+There are two independent obstructions to calling the shape diffusion a conditioning of SRF.
+
+First, Remark~\ref{rem:radial-moment} shows that the inverse radial moment is infinite: \(c_\nu=\infty\).  The unconditioned measure cannot simply be restricted to a fixed-area fibre with finite normalization.  The closability proof avoids this singularity by using radial cutoffs supported away from zero and infinity.  The polar factorization is a reference-measure change of variables, not a regular conditional law selected by the original process.
+
+Second, the original level has nonzero quadratic variation.  For any \(T>0\) and \(V_*>0\), let
+\[
+ \mathcal C_{V_*,T}=\{V_t=V_*\text{ for all }0\le t\le T\}.
+\]
+On this event the path is constant, so its semimartingale quadratic variation is zero.  But \eqref{eq:ds-level} gives
+\[
+ [V]_T=4\sigma^2\int_0^TV_s\dd s=4\sigma^2V_*T>0
+\]
+on that same event.  Hence \(\mathbb P(\mathcal C_{V_*,T})=0\).  Conditioning on a single terminal value would introduce a bridge or \(h\)-transform and would not impose constant level along the whole path.
+
+The conservative projection model is therefore a separate process defined by its own Dirichlet form, with a different lifetime and a different radial law.

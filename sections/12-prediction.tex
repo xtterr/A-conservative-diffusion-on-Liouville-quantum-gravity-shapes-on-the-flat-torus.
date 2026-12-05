@@ -1,0 +1,140 @@
+\section{Volatility forecasting through the spectral gap}\label{sec:prediction}
+
+The positive gap activates a forecasting theory for functionals of the fixed-area diffusion.  Throughout this section, \((C_s)_{s\ge0}\) denotes that diffusion, started from \(C_0\sim\rho_1\) unless stated otherwise.  Theorem~\ref{thm:intrinsic-product} transfers the same internal-time statements to the time-changed SRF shape \(\widetilde C\) for every admitted initial law with shape marginal \(\rho_1\).  For \(F\in L^2(\rho_1)\), write
+\[
+ m_F=\int F\,\dd\rho_1,\qquad \widetilde F=F-m_F,
+ \qquad v_F=\|\widetilde F\|_2^2 .
+\]
+The predictions concern normalized implied-variance shape functionals, not option prices.
+
+\begin{proposition}[Stationary covariance decay]
+\label{prop:forecast-covariance}
+For every \(F,G\in L^2(\rho_1)\) and \(s\ge0\),
+\begin{equation}\label{eq:forecast-covariance}
+ a_{FG}(s):=\Cov(F(C_0),G(C_s))
+ =\langle\widetilde F,T_s\widetilde G\rangle_{\rho_1},
+ \qquad
+ |a_{FG}(s)|\le e^{-\lambda_1s}\sqrt{v_Fv_G}
+ \le e^{-c_{\rm gap}s}\sqrt{v_Fv_G}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Stationarity, the Markov property and symmetry give the inner-product identity.  Corollary~\ref{cor:gap-fast}, followed by Cauchy--Schwarz, gives the bounds.
+\end{proof}
+
+\subsection{Linear shape coordinates}\label{sec:forecast-linear}
+For a smooth test function \(\varphi\), consider \(F_\varphi(B)=B(\varphi)\), with mean \(m_\varphi\), variance \(v_\varphi\), and autocovariance \(a_\varphi\).  Constant test functions give \(v_\varphi=\kappa_\varphi=0\) and are excluded from the Rayleigh quotient below.
+
+\begin{proposition}[Spectral autocorrelation and its initial slope]
+\label{prop:forecast-spectrum}
+Assume \(v_\varphi>0\).  Let \(\nu_\varphi\) be the spectral measure of \(-L\) for \(\widetilde F_\varphi\).  Then
+\begin{equation}\label{eq:forecast-spectrum}
+ a_\varphi(s)=\int_{[\lambda_1,\infty)}e^{-\lambda s}\,\nu_\varphi(\dd\lambda),
+ \qquad \nu_\varphi([\lambda_1,\infty))=v_\varphi .
+\end{equation}
+Moreover, with \(\kappa_\varphi=\int\Var_B(\varphi)\,\rho_1(\dd B)\),
+\begin{equation}\label{eq:forecast-initial-slope}
+ -a_\varphi'(0)=\int\lambda\,\nu_\varphi(\dd\lambda)
+ =\fE(F_\varphi,F_\varphi)=2\sigma^2\kappa_\varphi,
+ \qquad
+ R_\varphi:=\frac{2\sigma^2\kappa_\varphi}{v_\varphi}\ge\lambda_1 ,
+\end{equation}
+and, for every \(s\ge0\),
+\begin{equation}\label{eq:forecast-autocov-bounds}
+ v_\varphi[1-sR_\varphi]_+
+ \le a_\varphi(s)
+ \le v_\varphi e^{-\lambda_1s}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Irreducibility removes zero spectral mass after centering, and Theorem~\ref{thm:positive-gap} restricts the support to \([\lambda_1,\infty)\).  The spectral theorem gives \eqref{eq:forecast-spectrum} and the initial-slope identities.  The covariance form evaluates the energy as \(2\sigma^2\kappa_\varphi\).  Finally, \(e^{-\lambda s}\ge1-\lambda s\) gives the lower bound, while the spectral support gives the upper bound.
+\end{proof}
+
+If another observable has spectral support in \([\lambda_G,\infty)\), the same argument gives decay at rate \(\lambda_G\).  No theorem here orders general observables or ``higher chaos'' by decay rate.
+
+\subsection{Optimal mean-square prediction and its error}\label{sec:forecast-mse}
+\begin{proposition}[Optimal prediction and MSE bounds]\label{prop:forecast-mse}
+For every \(F\in L^2(\rho_1)\) and \(h\ge0\),
+\begin{equation}\label{eq:forecast-optimal}
+ \E[F(C_{s+h})\mid C_s]=T_hF(C_s)
+ =m_F+T_h\widetilde F(C_s).
+\end{equation}
+Its stationary error satisfies
+\begin{equation}\label{eq:forecast-mse}
+ \MSE_*(h):=\E|F(C_{s+h})-T_hF(C_s)|^2
+ =v_F-\|T_h\widetilde F\|_2^2,
+ \qquad
+ v_F(1-e^{-2\lambda_1h})\le\MSE_*(h)\le v_F .
+\end{equation}
+If moreover \(F\in D(\fE)\), then
+\begin{equation}\label{eq:forecast-energy-mse}
+ \MSE_*(h)\le2h\,\fE(F,F).
+\end{equation}
+In particular, \(\MSE_*(h)\to v_F\) and the optimal prediction returns to \(m_F\) in \(L^2\) as \(h\to\infty\).
+\end{proposition}
+
+\begin{proof}
+The conditional expectation is the Markov semigroup.  Orthogonality of the error and predictor gives the exact MSE identity.  Corollary~\ref{cor:gap-fast} and contractivity give \eqref{eq:forecast-mse}.  On the spectral side,
+\[
+ \MSE_*(h)=\int_{[\lambda_1,\infty)}(1-e^{-2\lambda h})\,\nu_F(\dd\lambda)
+ \le2h\int\lambda\,\nu_F(\dd\lambda)=2h\,\fE(F,F),
+\]
+which proves \eqref{eq:forecast-energy-mse}.
+\end{proof}
+
+\begin{remark}[Single-mode bound]\label{rem:forecast-single-mode}
+If \(T_h\widetilde F=e^{-\lambda h}\widetilde F\) for some \(\lambda\ge\lambda_1\), then
+\[
+ \MSE_*(h)=v_F(1-e^{-2\lambda h})
+ \le2v_F(1-e^{-\lambda h}).
+\]
+Because \(1-e^{-\lambda h}\ge1-e^{-\lambda_1h}\), the last expression cannot in general be bounded above by \(2v_F(1-e^{-\lambda_1h})\).  The general multimode bounds are \eqref{eq:forecast-mse}--\eqref{eq:forecast-energy-mse}.
+\end{remark}
+
+For computation, a centered cylinder subspace gives the Ritz matrices in Appendix~\ref{app:kalman}.  Function coefficients and observation-coordinate states use the two distinct matrix orderings specified there.  Ordinary Ritz eigenvalues give upper variational bounds on \(\lambda_1\), not certified lower bounds; the rigorous positive lower bound is \(c_{\rm gap}\).
+
+\subsection{The internal-to-calendar interface}\label{sec:forecast-calendar}
+For the original SRF clock, put \(\widetilde C_s:=B_{\Theta_s}\).  Before extinction,
+\begin{equation}\label{eq:forecast-clock}
+ \Delta H_{t,\delta}:=H_{t+\delta}-H_t
+ =\int_t^{t+\delta}V_u^{-1}\,\dd u,
+ \qquad B_{t+\delta}=\widetilde C_{H_t+\Delta H_{t,\delta}},
+ \qquad t+\delta<\tau .
+\end{equation}
+For initial pairs admitted by Theorem~\ref{thm:intrinsic-product} with stationary shape marginal, Theorem~\ref{thm:intrinsic-product}(ii) transfers the internal-time prediction formulas above to \(\widetilde C\).  The path identity itself never uses \(C\) as a substitute for \(\widetilde C\).
+
+For calendar time, the radial path determines the clock.  On the comparison radial space, let \(J_s=\int_0^sr_u\,\dd u\), \(\tau^r=J_\infty\), and \(h_t=J^{-1}(t)\) for \(t<\tau^r\).
+
+\begin{proposition}[The living-branch calendar kernel]
+\label{prop:calendar-kernel}
+For bounded Borel \(F\) and \(\delta>0\), define
+\begin{equation}\label{eq:calendar-living-kernel}
+ K_\delta F(v,b)
+ =\mathbb E_v^r[\mathbf1_{\{\delta<\tau^r\}}P^C_{h_\delta}F(b)] .
+\end{equation}
+Then, on \(\{t<\tau\}\), the original SRF Markov restart gives
+\begin{equation}\label{eq:calendar-restart}
+ \mathbb E[\mathbf1_{\{t+\delta<\tau\}}F(B_{t+\delta})\mid\mathcal F_t^A]
+ =K_\delta F(V_t,B_t),
+\end{equation}
+with the dead-branch convention zero.  A prediction conditional on future survival is obtained by dividing by \(K_\delta1=\mathbb P^r_{V_t}(\delta<\tau^r)\) whenever this probability is positive.
+\end{proposition}
+
+\begin{proof}
+Theorem~\ref{thm:intrinsic-product}(iii) gives the fixed-area shape law conditional on the entire radial path.  First fix that path, making \(h_\delta\) deterministic, and evaluate the Hunt kernel \(P^C_{h_\delta}\); then integrate the radial law.  This proves \eqref{eq:calendar-living-kernel}.  The original Hunt process restart at \((V_t,B_t)\), or the strong Markov property at \(h_t\) on the comparison space, gives \eqref{eq:calendar-restart}.  Future-survival conditioning requires the additional normalization \(K_\delta1\).
+\end{proof}
+
+For zero damping and fixed initial mass with a nonstationary \(L^2\) initial shape density, Section~\ref{sec:survival-mixing} evaluates the corresponding conditional density and its algebraic mixing rate.  The internal spectral gap alone would not supply these calendar formulas.
+
+A causal approximation may still freeze the current level:
+\begin{equation}\label{eq:forecast-local-clock}
+ \widehat{\Delta H}^{\,\rm loc}_{t,\delta}=\frac{\delta}{V_t},
+ \qquad
+ \widehat F^{\,\rm cal}_{t,\delta}
+ =m_F+T^{(N)}_{\delta/V_t}(F-m_F)(B_t).
+\end{equation}
+This is a survival-branch approximation, not an exact prediction.  Its error decomposes into Ritz projection error, clock-freezing error and sampling error.  The clock component is \(\int_t^{t+\delta}(V_u^{-1}-V_t^{-1})\,\dd u\), which the spectral gap does not control; see Appendix~\ref{app:kalman}.
+
+Finally, long-time \(L^2\) return to \(m_F\) in Proposition~\ref{prop:forecast-mse} is not pathwise convergence: Theorem~\ref{thm:nonconvergence} excludes a weak path limit for the stationary fixed-area shape, and Theorem~\ref{thm:srf-nonconvergence} gives the corresponding SRF statement.  No empirical forecasting performance or volatility-clustering claim is made.

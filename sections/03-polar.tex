@@ -1,0 +1,89 @@
+\section{Polar decomposition}\label{sec:polar}
+
+\begin{theorem}[Scale covariance at \texorpdfstring{$\lambda=0$}{lambda=0}]\label{thm:scale}
+On the flat torus, let \(\fm_0=M_*\widehat\mu\).  For every \(c\in\R\),
+\begin{equation}\label{eq:scale}
+ (\Theta_c)_*\fm_0=\fm_0 .
+\end{equation}
+Equivalently, if \((\Theta_c)_*\fm_0=e^{ac}\fm_0\) defines a quasi-invariance exponent \(a\), then \(a=0\).
+\end{theorem}
+
+\begin{proof}
+At \(\lambda=0\), the exponential weight in \eqref{eq:nu-lambda} is one, so \(\nu_0=\widehat\mu\).  The shift \(S_c\) changes only \(u\) to \(u+c\), leaving both Lebesgue measure \(\dd u\) and the zero-mean GFF law \(\mu\) invariant.  Hence \((S_c)_*\widehat\mu=\widehat\mu\).  Combining this with \(M\circ S_c=\Theta_c\circ M\) from \eqref{eq:gmc-shift} yields
+\[
+ (\Theta_c)_*\fm_0
+ =(\Theta_c\circ M)_*\widehat\mu
+ =(M\circ S_c)_*\widehat\mu
+ =M_*\widehat\mu=\fm_0 .
+\]
+The exponent is therefore zero.
+\end{proof}
+
+The proof uses the rigorous zero-mode decomposition, not an unregulated functional integral.  The Wick counterterm in the GMC regularization depends on the variance of the zero-mean field and is unchanged by a spatially constant shift.  Thus \eqref{eq:gmc-shift} has no additional zero-mode renormalization factor.  This is precisely the constant-function case of the GMC covariance used by Dub\'edat--Shen \cite[Equations (1.13), (1.15) and (2.20)]{DS22}.
+
+\begin{theorem}[Canonical polar decomposition]\label{thm:polar}
+There is a unique \(\sigma\)-finite measure \(\fm_1\) on \(\cX_1\) such that, in the coordinates \(A=VB\),
+\begin{equation}\label{eq:polar}
+ \fm_0(\dd A)=V^{-1}\dd V\otimes\fm_1(\dd B),
+ \qquad \fm_1=\tfrac12\rho_1 .
+\end{equation}
+Uniqueness is with the radial density \(V^{-1}\dd V\) fixed.  Multiplying that density by a positive constant and dividing \(\fm_1\) by the same constant gives the equivalent normalization ambiguity.
+\end{theorem}
+
+\begin{proof}
+For every nonnegative measurable \(F\), the definitions of \(\fm_0\) and \(\widehat\mu\) give
+\[
+ \int F(A)\,\fm_0(\dd A)
+ =\int_{\Phi_0}\int_{\R}
+ F(e^{2u}M_{\phi_0})\,\dd u\,\mu(\dd\phi_0).
+\]
+Fix \(\phi_0\), put \(W=W(\phi_0)\), and set \(V=e^{2u}W\).  Then \(\dd u=(2V)^{-1}\dd V\) and \(e^{2u}M_{\phi_0}=V\cB(\phi_0)\).  Therefore
+\begin{align*}
+ \int F(A)\,\fm_0(\dd A)
+ &=\frac12\int_{\Phi_0}\int_0^\infty
+ F(V\cB(\phi_0))V^{-1}\dd V\,\mu(\dd\phi_0)\\
+ &=\frac12\int_{\cX_1}\int_0^\infty
+ F(VB)V^{-1}\dd V\,\rho_1(\dd B).
+\end{align*}
+Taking \(\fm_1=\tfrac12\rho_1\) proves existence.  The product structure is a change of variables and does not assume independence of any random variables.
+
+For uniqueness, suppose \(\widetilde\fm_1\) also satisfies \eqref{eq:polar}.  For a measurable \(C\subset\cX_1\) and \(0<a<b<\infty\), test with
+\[
+ F(A)=V(A)\bone_{[a,b]}(V(A))\bone_C(B(A)).
+\]
+Tonelli's theorem yields
+\((b-a)\fm_1(C)=(b-a)\widetilde\fm_1(C)\), including the case in which both values are infinite.  Hence the two section measures agree.
+\end{proof}
+
+\begin{proposition}[The \texorpdfstring{$\lambda>0$}{lambda>0} factorization]\label{prop:polar-lambda}
+For every \(\lambda>0\), with the same \(\fm_1=\tfrac12\rho_1\),
+\begin{equation}\label{eq:polar-lambda}
+ \fm_\lambda(\dd A)
+ =V^{-1}e^{-\lambda V/\sigma^2}\dd V\otimes\fm_1(\dd B).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Use the same substitution \(V=e^{2u}W(\phi_0)\).  Since \(M_{u+\phi_0}(1)=e^{2u}W=V\), the weight \(e^{-\lambda M_\phi(1)/\sigma^2}\) becomes \(e^{-\lambda V/\sigma^2}\).  The remaining calculation is identical to Theorem \ref{thm:polar}.
+\end{proof}
+
+\begin{remark}[Symmetrizing, not invariant]\label{rem:not-invariant}
+For every \(\lambda\ge0\), \(\fm_\lambda\) is a symmetrizing measure for the absorbing Dub\'edat--Shen semigroup, not an invariant measure.  Indeed, let \(P_t\) be a symmetric sub-Markov semigroup and suppose that a \(\sigma\)-finite symmetrizing measure \(\fm\) were invariant.  If \(\fm(S)<\infty\), symmetry and invariance imply
+\[
+ \int_S P_t\bone\,\dd\fm
+ =\int P_t\bone_S\,\dd\fm
+ =\fm(S).
+\]
+Thus \(\int_S(1-P_t\bone)\dd\fm=0\).  Exhausting the space by sets of finite measure gives \(P_t\bone=\bone\) \(\fm\)-almost everywhere.  Consequently invariance would imply conservatism.  On the flat torus, however, total mass is almost surely absorbed at zero in finite time for the parameters and initial-condition class used here \cite[Corollary 3.15]{DS22}.  Applying the preceding argument at a countable set of integer times contradicts absorption.  This is also the qualification stated by Dub\'edat--Shen after Proposition 3.10 and in their discussion of entrance and reflection \cite[Proposition 3.10 and Section 5]{DS22}.
+\end{remark}
+
+\begin{remark}[The divergent inverse radial moment]\label{rem:radial-moment}
+For \(\lambda\ge0\), the radial law in \eqref{eq:polar-lambda} gives
+\begin{equation}\label{eq:cnu}
+ c_\nu:=\int_0^\infty V^{-1}\,\nu_\lambda(\dd V)
+ =\int_0^\infty V^{-2}e^{-\lambda V/\sigma^2}\dd V=\infty ,
+\end{equation}
+where \(\nu_\lambda(\dd V)=V^{-1}e^{-\lambda V/\sigma^2}\dd V\).  The divergence occurs at \(V=0\) for both \(\lambda=0\) and \(\lambda>0\).  More generally, the pushforward under \(A\mapsto A(1)\) is \((2V)^{-1}e^{-\lambda V/\sigma^2}\dd V\) when the factor \(\tfrac12\) is left outside the section measure; no finite normalization changes the conclusion.
+
+Thus a fixed-area form cannot be obtained by naively restricting the unconditioned form to the zero-measure fibre \(\{A(1)=V_*\}\).  The proof in the next section instead uses compactly supported nonzero radial cutoffs and compares Cauchy sequences.  The resulting shape process is a new conservative model, not a path conditioning of the original SRF.
+\end{remark}

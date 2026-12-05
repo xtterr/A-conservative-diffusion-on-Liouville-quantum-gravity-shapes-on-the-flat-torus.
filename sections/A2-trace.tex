@@ -1,0 +1,61 @@
+\section{A deterministic Frostman--Bessel trace lemma}\label{app:trace}
+\noindent\textbf{Status.}  The deterministic Theorem~\ref{thm:trace} is
+included as background.  The irreducibility proof in
+Theorem~\ref{thm:irreducible} does not use it.  The positive-gap proof instead
+uses the normalized logarithmic improvement and exponential-moment control in
+Lemmas~\ref{lem:frostman-moment}--\ref{lem:random-trace}.  No domain inclusion
+\(D(\fE)\subset\mathbb D_{1,2}(\mu)\) is inferred from any of these trace
+bounds.
+
+\begin{theorem}[Deterministic Frostman--Bessel trace bound]\label{thm:trace}
+Let \(D\subset\R^2\) be bounded and let \(\nu\) be a finite measure on \(D\).
+For \(s>0\), define
+\[
+ M_{\nu,s}=\sup_{x,\;0<r\le1}\frac{\nu(B(x,r))}{r^s}.
+\]
+If \(M_{\nu,s}<\infty\), then there is \(\kappa_s\), depending only on \(s\)
+and \(D\), such that
+\begin{equation}\label{eq:trace}
+ \|h\|_{L^2(\nu)}^2
+ \le\kappa_s(M_{\nu,s}+\nu(D))\|h\|_{H^1}^2,
+ \qquad h\in H_0^1(D).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Extend \(h\) by zero and write \(h=G_1*u\), where
+\(\widehat G_1(\xi)=(1+|\xi|^2)^{-1/2}\) and
+\(\|u\|_{L^2(\R^2)}\asymp\|h\|_{H^1}\).  The kernel \(Q=G_1*G_1\) of
+\((I-\Delta)^{-1}\) satisfies
+\(0\le Q(x-y)\le C(1+\log_+|x-y|^{-1})\) on bounded subsets of \(\R^2\).
+For \(f\in L^2(\nu)\), symmetry and Schur's test give
+\begin{align*}
+ \|G_1*(f\nu)\|_{L^2(\R^2)}^2
+ &=\iint f(x)f(y)Q(x-y)\,\nu(\dd x)\nu(\dd y)\\
+ &\le\left[\sup_x\int Q(x-y)\,\nu(\dd y)\right]\|f\|_{L^2(\nu)}^2 .
+\end{align*}
+Layer integration controls the logarithmic singularity by
+\[
+ \int\log_+|x-y|^{-1}\,\nu(\dd y)
+ =\int_0^\infty\nu(B(x,e^{-t}))\,\dd t
+ \le\frac1sM_{\nu,s}.
+\]
+The nonsingular part is bounded by \(\nu(D)\).  Duality and Cauchy--Schwarz
+then prove \eqref{eq:trace}.
+\end{proof}
+
+\subsection{The normalized random version used in the gap proof}
+For the normalized shape \(B=M/W\), the spectral-gap argument requires more
+than the deterministic linear Frostman bound above.  Appendix~\ref{app:gff}
+first obtains fixed-order GMC ball moments, including negative orders, from
+Bertacco \cite[Propositions 2.2 and 2.4]{Bertacco23}.  A fixed nonempty inner
+ball gives \(\E W^{-b}\le\E M(D_0)^{-b}<\infty\), so the total-mass negative
+moments are now established directly.  Cauchy--Schwarz controls
+\((K_M/W)^{p/2}\) without assuming independence of numerator and denominator.
+
+The layer-cake estimate also uses \(B(B(x,r))\le1\), yielding a constant of
+order \(1+\log K_B\) rather than a linear Frostman constant.  Periodic Bessel
+heat-kernel estimates, Schur duality and the zero-mean torus Poincar\'e
+inequality then produce the random trace constant \(H\) with
+\(\log\E e^{\theta H}<\infty\) for the explicit small-\(\theta\) range in
+Lemma~\ref{lem:random-trace}.  This is the version entering Theorem~\ref{thm:positive-gap}.  In particular, the total-mass negative-moment input is established directly, without an additional independence assumption.

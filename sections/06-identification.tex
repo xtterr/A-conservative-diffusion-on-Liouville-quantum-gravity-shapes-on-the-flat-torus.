@@ -1,0 +1,322 @@
+\section{Identification with the shape of the SRF}\label{sec:identification}
+For \(0\le t<\tau\), write \(B_t=A_t/V_t\), \(V_t=A_t(1)\), and
+\[
+ \psi_t=\phi_t-\tfrac12\log V_t,
+ \qquad\text{so that}\qquad B_t=\cM_{\psi_t}.
+\]
+Normalization removes only the area zero mode.
+
+\begin{lemma}[Shape SDE]\label{lem:shape-sde}
+For every smooth \(f\),
+\begin{equation}\label{eq:shape-sde}
+ \dd B_t(f)=\frac2{V_t}\omega_0(f\Delta\phi_t)\dd t+\dd\widetilde M_t^f,
+\end{equation}
+where
+\[
+ \widetilde M_t^f=\int_0^tV_s^{-1}\dd M_s^f
+ -\int_0^t2\sigma V_s^{-1/2}B_s(f)\,\dd\beta_s .
+\]
+The \(-2\lambda\) drift cancels from the normalized equation.
+\end{lemma}
+
+\begin{proof}
+Let \(X_t=A_t(f)\).  It\^o's quotient formula and \eqref{eq:ds-area}--\eqref{eq:ds-level} give
+\[
+ \frac{\dd X_t}{V_t}-\frac{X_t\dd V_t}{V_t^2}
+ =\frac{2\omega_0(f\Delta\phi_t)}{V_t}\dd t
+ +\frac{\dd M_t^f}{V_t}-\frac{2\sigma X_t}{V_t^{3/2}}\dd\beta_t .
+\]
+The second-order correction is
+\[
+ \frac{X_t}{V_t^3}\dd[V]_t-\frac1{V_t^2}\dd[X,V]_t
+ =\frac{4\sigma^2X_t}{V_t^2}\dd t
+ -\frac{4\sigma^2X_t}{V_t^2}\dd t=0,
+\]
+which proves \eqref{eq:shape-sde}.
+\end{proof}
+
+\begin{lemma}[Quadratic-variation structure]\label{lem:shape-qv}
+For smooth \(f,g\),
+\begin{equation}\label{eq:shape-qv}
+ \dd[\widetilde M^f,\widetilde M^g]_t
+ =\frac{4\sigma^2}{V_t}
+ \bigl(B_t(fg)-B_t(f)B_t(g)\bigr)\dd t,
+\end{equation}
+and
+\begin{equation}\label{eq:zero-cross}
+ \dd[\widetilde M^f,V]_t=0.
+\end{equation}
+The last identity is a computed zero cross-variation, not an extra independence assumption.
+\end{lemma}
+
+\begin{proof}
+The three martingale inputs are \(M^f,M^g\), and the radial Brownian term \(2\sigma\sqrt V\dd\beta\).  Equation \eqref{eq:ds-qv} gives
+\[
+ \dd[\widetilde M^f,\widetilde M^g]
+ =4\sigma^2\left(\frac{A(fg)}{V^2}
+ -2\frac{A(f)A(g)}{V^3}+\frac{A(f)A(g)}{V^3}\right)\dd t,
+\]
+which is \eqref{eq:shape-qv}.  Similarly, \(\dd[M^f,V]_t=4\sigma^2A_t(f)\dd t\) and \(\dd[\beta,V]_t=2\sigma\sqrt{V_t}\dd t\), so
+\[
+ \dd[\widetilde M^f,V]
+ =\frac{4\sigma^2A(f)}V\dd t
+ -\frac{2\sigma B(f)}{\sqrt V}(2\sigma\sqrt V)\dd t
+ =4\sigma^2\bigl(A(f)/V-B(f)\bigr)\dd t=0.
+\]
+\end{proof}
+
+Define the intrinsic clock and its inverse by
+\begin{equation}\label{eq:clock}
+ H_t=\int_0^tV_s^{-1}\dd s,
+ \qquad \Theta_s=H^{-1}(s),\qquad
+ \widetilde C_s=B_{\Theta_s},\quad R_s=V_{\Theta_s},\quad \Psi_s=\psi_{\Theta_s}.
+\end{equation}
+Then \(\Theta_s'=R_s\) and
+\begin{align}
+ \dd \widetilde C_s(f)&=2\omega_0(f\Delta\Psi_s)\dd s+\dd N_s^f,
+ \label{eq:internal-shape}\\
+ \dd[N^f,N^g]_s&=4\sigma^2\Cov_{\widetilde C_s}(f,g)\dd s.
+ \label{eq:internal-qv}
+\end{align}
+The symbol \(\Theta_s\) is reserved for the inverse clock, while \(T_t\) denotes the shape semigroup.
+
+\begin{theorem}[Divergence and asymptotics of the intrinsic clock]\label{thm:clock}
+Almost surely,
+\begin{equation}\label{eq:clock-diverges}
+ H_\tau=\infty,
+\end{equation}
+and
+\begin{equation}\label{eq:clock-asymptotic}
+ H_t\sim\frac1{2\sigma^2}\log\frac1{\tau-t}
+ \qquad(t\uparrow\tau).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+It\^o's formula for \(\log V_t\) gives
+\begin{equation}\label{eq:log-level}
+ \log V_t=\log V_0-2\lambda t-2\sigma^2H_t+Z_t,
+ \qquad
+ Z_t=\int_0^t\frac{2\sigma}{\sqrt{V_s}}\dd\beta_s,
+ \quad [Z]_t=4\sigma^2H_t .
+\end{equation}
+If \(H_\tau<\infty\) on a path, a continuous local martingale with finite total quadratic variation has a finite limit \cite[Chapter V, Proposition 1.8]{RY99}.  Every term on the right of \eqref{eq:log-level} would then have a finite limit, whereas the left side tends to \(-\infty\).  This contradiction proves \eqref{eq:clock-diverges}.
+
+In internal time,
+\[
+ \dd R_s=-2\lambda R_s^2\dd s+2\sigma R_s\dd W_s,
+ \qquad
+ Y_s:=\log R_s=Y_0-2\sigma^2s-2\lambda\int_0^sR_u\dd u+2\sigma W_s .
+\]
+Moreover,
+\[
+ \int_0^\infty R_u\dd u=\tau<\infty,
+ \qquad W_s/s\to0,
+\]
+so \(Y_s/s\to-2\sigma^2\).  For every \(0<\varepsilon<2\sigma^2\), there is a random finite \(s_\varepsilon\) such that, for all \(u\ge s_\varepsilon\),
+\[
+ -(2\sigma^2+\varepsilon)u\le Y_u\le-(2\sigma^2-\varepsilon)u .
+\]
+Integrating these bounds in
+\[
+ \tau-\Theta_s=\int_s^\infty R_u\dd u=\int_s^\infty e^{Y_u}\dd u
+\]
+gives upper and lower tail rates \(2\sigma^2-\varepsilon\) and \(2\sigma^2+\varepsilon\) for \(-s^{-1}\log(\tau-\Theta_s)\).  Letting \(s\to\infty\) and then \(\varepsilon\downarrow0\) yields \(-\log(\tau-\Theta_s)\sim2\sigma^2s\).  Substitution of \(s=H_t\) proves \eqref{eq:clock-asymptotic}.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.88\linewidth]{figures/fig-clock.png}
+\caption{Numerical sanity check of the radial time-change identity for \(\lambda=0\) and \(\sigma=0.7\).  At internal time \(s=80\), 500 paths give mean \(0.985\), median \(0.979\), and 5\%--95\% quantiles \([0.744,1.262]\) for \(-\log(\tau-\Theta_s)/(2\sigma^2s)\).  This checks a one-dimensional identity; it is not a numerical proof of any shape theorem.}
+\label{fig:clock}
+\end{figure}
+
+On the cylinder core, It\^o's formula for \eqref{eq:internal-shape}--\eqref{eq:internal-qv} gives the candidate generator
+\begin{equation}\label{eq:shape-generator}
+ \cG F=2\sum_iq_i\,\omega_0(f_i\Delta\Psi)
+ +2\sigma^2\sum_{i,j}q_{ij}\Cov_{C}(f_i,f_j),
+ \qquad F=q(C(f_1),\ldots,C(f_n)).
+\end{equation}
+The field representative satisfies \(\Delta\Psi=\Delta\phi_0\) because \(\Psi=\phi_0-\tfrac12\log W(\phi_0)\) differs from \(\phi_0\) by a spatial constant.
+
+\begin{theorem}[Zero mean of the generator]\label{thm:generator-mean}
+For every smooth cylinder \(F\),
+\begin{equation}\label{eq:generator-mean}
+ \int_{\cX_1}\cG F\,\dd\rho_1=0.
+\end{equation}
+No additional divergence-free drift is required.
+\end{theorem}
+
+\begin{proof}
+Appendix~\ref{app:gff} proves the Gaussian integration-by-parts identity
+\[
+ 2\sum_i\int q_i\,\phi_0(\Delta f_i)\,\dd\mu
+ =-2\sigma^2\int\sum_{i,j}q_{ij}\Cov_B(f_i,f_j)\,\dd\rho_1 .
+\]
+The covariance operator gives \(K\Delta f_i=-(\sigma^2/2)(f_i-\bar f_i)\).  Constant-field directions do not contribute because normalized GMC is constant-shift invariant.  Summing over \(i\) makes the integrated drift exactly the negative of the integrated It\^o second-order term in \eqref{eq:shape-generator}.
+\end{proof}
+
+\begin{theorem}[Symmetry and cylinder-generator identification]\label{thm:generator-identification}
+For all cylinder functions \(F,G\),
+\begin{equation}\label{eq:generator-form}
+ \int(\cG F)G\,\dd\rho_1=-\fE(F,G).
+\end{equation}
+Thus \(\cG\) is symmetric on the cylinder core and agrees there with the generator \(L\) of the closed Dirichlet form.
+\end{theorem}
+
+\begin{proof}
+Apply Gaussian integration by parts to \(H_i=q_iG\):
+\[
+ 2\int Gq_i\phi_0(\Delta f_i)\,\dd\mu
+ =-\sigma^2\int D_{f_i}(q_iG)\,\dd\mu .
+\]
+The two direction derivatives are
+\[
+ D_{f_i}q_i=2\sum_jq_{ij}\Cov_B(f_i,f_j),
+ \qquad
+ D_{f_i}G=2\sum_kr_k\Cov_B(f_i,g_k).
+\]
+The first contribution cancels the It\^o second-order part of \(\int(\cG F)G\dd\rho_1\).  The remaining term is
+\[
+ -2\sigma^2\int\sum_{i,k}q_ir_k\Cov_B(f_i,g_k)\,\dd\rho_1
+ =-2\sigma^2\int\Cov_B(\nabla_BF,\nabla_BG)\,\dd\rho_1 ,
+\]
+which is \eqref{eq:generator-form}.  Since the cylinder algebra is a form core, the identity extends to every test function in \(D(\fE)\); the form--generator characterization then gives \(LF=\cG F\) on the cylinder core.
+\end{proof}
+
+\begin{corollary}[Cylinder-level identification of the time-changed SRF shape]
+\label{cor:process-identification}
+With \(\widetilde C_s=B_{\Theta_s}\), the internal-time normalized SRF shape has the cylinder drift and quadratic variation in \eqref{eq:internal-shape}--\eqref{eq:internal-qv}, and its cylinder generator agrees with the fixed-area form generator on the cylinder core.
+\end{corollary}
+
+\begin{proof}
+This is the content of the pathwise time change in \eqref{eq:clock}--\eqref{eq:internal-qv}, It\^o's formula, and Theorem~\ref{thm:generator-identification}.
+\end{proof}
+
+\begin{theorem}[Intrinsic product identification]
+\label{thm:intrinsic-product}
+Consider the diffusion associated with the minimal Dub\'edat--Shen area form.
+In the coordinates \((x,b)=(\log A(1),A/A(1))\), there is a deterministic
+properly exceptional set \(N\) such that, for every \((\log v,b)\notin N\),
+the following hold on continuous path space.
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{Joint product kernel.}  With \(R_s=V_{\Theta_s}\) and
+\(\widetilde C_s=B_{\Theta_s}\),
+\begin{equation}\label{eq:intrinsic-product-law}
+ \operatorname{Law}^{\rm DS}_{vb}(R_\bullet,\widetilde C_\bullet)
+ =\operatorname{Law}^{r}_{v}(r_\bullet)\otimes
+ \operatorname{Law}^{C}_{b}(C_\bullet),
+\end{equation}
+where \(r\) is the independently constructed radial diffusion and \(C\) is the
+fixed-area diffusion.
+\item \textbf{Shape marginal.}  Consequently,
+\(\operatorname{Law}^{\rm DS}_{vb}(\widetilde C_\bullet)
+=\operatorname{Law}^{C}_{b}(C_\bullet)\), so the shape is Markov in its own
+filtration.
+\item \textbf{Conditional shape law.}  Given the entire intrinsic radial path,
+the conditional law of \(\widetilde C_\bullet\) is \(\mathbb P_b^C\).
+\item \textbf{Every fixed-mass stationary-shape slice.}  For each fixed
+\(v>0\), \((\delta_{\log v}\otimes\rho_1)(N)=0\).  Hence every initial class
+\(A_0=vB_0\) with \(B_0\sim\rho_1\) is covered.
+\end{enumerate}
+For a general initial law \(\eta\) with \(\eta(N)=0\), (ii) remains valid with
+the shape marginal of \(\eta\) as initial law.  Integration of (i) is a mixture
+of product kernels: if the initial coordinates are correlated, the two path
+marginals need not be unconditionally independent.
+\end{theorem}
+
+\begin{proof}[Proof: the five identification steps]
+Appendix~\ref{app:product} supplies the periodic-mollification,
+Revuz/capacity and radial-resolvent checks.
+
+\emph{1. Orthogonal area energy.}  Put \(a=\lambda/\sigma^2\) and
+\(w(x)=e^{-x-ae^x}\).  The symmetrizing and speed measures are
+\[
+ m(\dd x,\dd b)=e^xw(x)\,\dd x\,\fm_1(\dd b),
+ \qquad n(\dd x,\dd b)=w(x)\,\dd x\,\fm_1(\dd b).
+\]
+For an area cylinder \(U(A)=P(x,y)\), with \(y_j=b(f_j)\), measure-coordinate
+differentiation gives
+\[
+ D_AU=v^{-1}\Bigl(P_x+\sum_jP_j(f_j-y_j)\Bigr),
+ \qquad
+ A(|D_AU|^2)=v^{-1}\Bigl(|P_x|^2+\Var_b\bigl(\sum_jP_jf_j\bigr)\Bigr).
+\]
+The cross term vanishes because \(b(f_j-y_j)=0\).  Substitution into the
+minimal area form therefore gives
+\begin{equation}\label{eq:product-preform}
+ Q(U)=2\sigma^2\int|\partial_xU|^2\,\dd n
+ +\int_{\mathbb R}\fE_{\fm_1}(U(x,\cdot),U(x,\cdot))w(x)\,\dd x .
+\end{equation}
+Polarization gives the bilinear identity.  At zero damping, the local
+annulus comparison in Appendix~\ref{app:product} supplies the minimal
+closed form; no global positive-damping integrability is invoked.
+
+\emph{2. A common tensor core and the full domain.}  The algebraic tensor
+\(\mathscr T=C_c^\infty(\mathbb R)\odot\cA\) is a graph core for both the
+original and time-changed forms.  Since \(-w'=(1+ae^x)w\ge w\), integration by
+parts and Cauchy--Schwarz give
+\[
+ \int|U|^2\,\dd n\le2\int U\partial_xU\,\dd n
+ \le2\|U\|_n\|\partial_xU\|_n,
+ \qquad\text{so}\qquad
+ \|U\|_n^2\le\frac{2}{\sigma^2}\mathcal E_o(U).
+\]
+This logarithmic radial Hardy estimate controls every original
+extended-domain approximant.  If \(u\) belongs to the original extended
+domain, a core sequence with summable graph errors converges to \(u\) in
+\(L^2(n)\), with energy preserved; an almost-everywhere convergent subsequence
+has the same limit.  Conversely, a sequence converging in the new graph norm
+has a subsequence that is an original extended-domain sequence.  Consequently,
+the completed domain is exactly
+\[
+ \mathscr D=\{U\in L^2(w\,\dd x;D(\fE)):
+ \partial_xU\in L^2(w\,\dd x;L^2(\fm_1))\},
+\]
+not merely a space with the same formal differential expression.  Radial
+truncation and vector-valued mollification give the reverse density of
+\(\mathscr T\), completing the domain identification.
+
+\emph{3. The actual inverse-clock Hunt process.}  The PCAF
+\(H_t=\int_0^tV_u^{-1}\dd u\) has Revuz measure \(n\), which charges no
+capacity-zero set and has full quasi-support.  The full-quasi-support
+time-change theorem and the inverse-PCAF domain theorem identify the resulting
+Hunt process with precisely the form and domain in step 2.  Zero damping is
+included by localization on compact mass annuli.
+
+\emph{4. An independently constructed product.}  Define
+\(D_s=e^{2\sigma W_s-2\sigma^2s}\) and
+\(r_s=vD_s/(1+2\lambda v\int_0^sD_u\,\dd u)\).  It\^o's formula gives
+\(\dd r=2\sigma r\,\dd W-2\lambda r^2\dd s\) and
+\(\dd\log r=2\sigma\,\dd W-(2\sigma^2+2\lambda r)\dd s\).  Appendix
+\ref{app:product} verifies that its logarithm is associated with the radial
+form \(2\sigma^2\int|h'|^2w\,\dd x\).  Taking an independent fixed-area
+diffusion gives a product Hunt process with the same closed form and domain.
+On single tensors, its energy is
+\[
+ Q_r(h)\|f\|_{\fm_1}^2+\|h\|_w^2\fE_{\fm_1}(f,f),
+\]
+which is exactly the preform \eqref{eq:product-preform}.  The skew-product
+form theorem \cite[Theorem 2.1]{LiYing16} shows that the tensor core is a core
+of the independent product.
+
+\emph{5. Hunt equivalence and path kernels.}  The independent product and the
+inverse-clock process therefore have the same closed form and domain.  Hunt
+equivalence for the same regular form \cite[Theorem 4.2.8]{FOT11} yields a
+common properly exceptional set outside which the full transition kernels
+agree.  Rational-time cylinders and monotone-class extension then give the
+joint path law.  Finally, for \(x_0=\log v\), the one-dimensional trace
+estimate
+\[
+ \|U(x_0,\cdot)\|_{\fm_1}^2
+ \le c_{x_0,a,\sigma}(\|U\|_n^2+Q(U))
+\]
+shows that every fixed-mass section has a \(\rho_1\)-null exceptional set,
+proving (iv).  The trace is evaluated on almost every shape section, so it is
+not an unjustified Fubini step through a jointly exceptional set.
+\end{proof}
+
+This theorem concerns the minimal closed-form diffusion, not uniqueness of an
+arbitrary coordinate SDE weak solution or an entrance law from every specified
+measure.  It also does not make the fixed-area model a path conditioning of
+SRF (see Section~\ref{sec:vol-conditioning}).

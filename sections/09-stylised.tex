@@ -1,0 +1,228 @@
+\section{Symmetry and smile constraints}\label{sec:stylised}
+
+This section determines which resolved-surface constraints follow from the
+invariant law and proves a separate shrinking-ball plateau theorem.  Nothing
+here is fitted to data.  Proved statements, cited GMC inputs, numerical
+findings, proposed diagnostics and open problems are kept distinct.  The
+plateau theorem concerns shrinking normalized ball masses; it is neither a
+fixed-open-cell tail theorem nor an input to Sections~\ref{sec:prediction} and
+\ref{sec:pricing}.
+
+Throughout, \(\Lambda\) is the flat torus and \(\varrho_\varepsilon\) is a
+smooth, strictly positive, isometry-invariant kernel, for example a heat
+kernel.  For \(A\in\cX_1\), write
+\begin{equation}\label{eq:stylised-resolved}
+ \rho^{\varepsilon}_A(x)=
+ \frac{A\bigl(\varrho_\varepsilon(x-\cdot)\bigr)}
+ {\omega_0(\varrho_\varepsilon)},
+ \qquad
+ \sigma^{\varepsilon}_{\mathrm{imp}}(x)=
+ \sigma_*\sqrt{\rho^{\varepsilon}_A(x)} .
+\end{equation}
+For every \(\varepsilon>0\), \(\rho^\varepsilon_A\) is smooth and strictly
+positive, with upper bound
+\(\|\varrho_\varepsilon\|_\infty/\omega_0(\varrho_\varepsilon)\) and lower
+bound \(\min\varrho_\varepsilon/\omega_0(\varrho_\varepsilon)>0\).  Thus
+\(\sigma^\varepsilon_{\mathrm{imp}}\) is a quotation proxy, not a pointwise
+density of the continuum state.  We write \(\E_{\rho_1}\) for expectation
+under the probability law \(\rho_1\), rather than under
+\(\fm_1=\tfrac12\rho_1\).
+
+\subsection{The symmetry obstruction: flat average smile, vanishing average skew}
+\label{sec:stylised-symmetry}
+Let \(G=\operatorname{Isom}(\Lambda,\omega_0)\).  Since \(\Lambda\) is flat,
+\(G\) contains translations; for a rectangular lattice it also contains the
+reflections \(k\mapsto-k\) and \(\tau\mapsto-\tau\).  Let \(G\) act on measures
+by pushforward, \((g_*A)(E)=A(g^{-1}(E))\), and on fields by
+\(R_g\phi=\phi\circ g^{-1}\).
+
+\begin{lemma}[Equivariance]\label{lem:stylised-equivariance}
+The zero-mean GFF law \(\mu\) is \(G\)-invariant, and
+\[
+ M_{R_g\phi}=g_*M_\phi,\qquad
+ \cB(R_g\phi)=g_*\cB(\phi)
+\]
+for every \(g\in G\).  Hence \(\rho_1=\cB_*\mu\) is \(G\)-invariant.  The
+resolved field satisfies
+\begin{equation}\label{eq:stylised-resolved-equiv}
+ \rho^\varepsilon_{g_*A}\circ g=\rho^\varepsilon_A,
+\end{equation}
+so its law is \(G\)-invariant for every \(\varepsilon>0\).
+\end{lemma}
+
+\begin{proof}
+The covariance \(K=\tfrac{\sigma^2}{2}(-\Delta)^{-1}\) commutes with every
+isometry, so \(\mu\) is \(G\)-invariant.  Isometry invariance of the GMC
+regularization and of \(W(\phi)=M_\phi(1)\) gives the displayed identities.
+Pushing forward by \(\cB\) gives invariance of \(\rho_1\), and
+\eqref{eq:stylised-resolved-equiv} follows from isometry invariance of
+\(\varrho_\varepsilon\).
+\end{proof}
+
+\begin{theorem}[Isometry invariance of the invariant shape law]
+\label{thm:stylised-isometry}
+The probability measure \(\rho_1\) is \(G\)-invariant.  Consequently, for every
+bounded Borel \(\Psi:\cX_1\to\R\) and every \(g\in G\),
+\begin{equation}\label{eq:stylised-ginvariance}
+ \int_{\cX_1}\Psi(A)\,\rho_1(\dd A)
+ =\int_{\cX_1}\Psi(g_*A)\,\rho_1(\dd A) .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Lemma~\ref{lem:stylised-equivariance} gives \(G\)-invariance of \(\rho_1\),
+which is exactly \eqref{eq:stylised-ginvariance}.  No assertion about an
+arbitrary invariant law outside the uniqueness class of
+Corollary~\ref{cor:ergodic} is needed.
+\end{proof}
+
+\begin{corollary}[Flat average smile]\label{cor:stylised-flat}
+For every \(\varepsilon>0\), the function
+\((k,\tau)\mapsto\E_{\rho_1}[\rho^{\varepsilon}_A(k,\tau)]\) is constant on
+\(\Lambda\).  Equivalently,
+\begin{equation}\label{eq:stylised-flat}
+ \E_{\rho_1}\bigl[\sigma^{\varepsilon}_{\mathrm{imp}}(k,\tau)^2\bigr]
+ =\E_{\rho_1}\bigl[\sigma^{\varepsilon}_{\mathrm{imp}}(0,0)^2\bigr]
+ \qquad\text{for all }(k,\tau)\in\Lambda .
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+For fixed \(\varepsilon\) and \((k,\tau)\), the functional
+\(A\mapsto\rho^\varepsilon_A(k,\tau)\) is bounded.  Apply
+Theorem~\ref{thm:stylised-isometry} and
+\eqref{eq:stylised-resolved-equiv} to translations, then multiply by
+\(\sigma_*^2\).
+\end{proof}
+
+\begin{corollary}[Vanishing average skew]\label{cor:stylised-skew}
+Suppose \(k\mapsto-k\) belongs to \(G\).  Then for every \(\tau\) and every
+\(\varepsilon>0\),
+\begin{equation}\label{eq:stylised-skew}
+ \E_{\rho_1}\!\left[\partial_k\rho^{\varepsilon}_A(0,\tau)\right]=0,
+ \qquad
+ \E_{\rho_1}\!\left[\partial_k\sigma^{\varepsilon}_{\mathrm{imp}}(0,\tau)
+ \right]=0 .
+\end{equation}
+More generally, the \(\rho_1\)-expectation of any bounded functional that is
+odd under \(k\mapsto-k\) vanishes.
+\end{corollary}
+
+\begin{proof}
+For \(g(k,\tau)=(-k,\tau)\), each derivative functional changes sign when
+\(A\) is replaced by \(g_*A\).  Fixed-resolution smoothness and strict
+positivity make them bounded, so their expectations equal their negatives by
+Theorem~\ref{thm:stylised-isometry}.
+\end{proof}
+
+\begin{remark}[Law-level constraints only]\label{rem:stylised-reading}
+Equations \eqref{eq:stylised-flat} and \eqref{eq:stylised-skew} hold for every
+\(0<\gamma<2\).  They constrain expectations, not individual realizations.
+A nonconstant average profile or systematic skew requires a separate baseline,
+fewer spatial isometries, marked insertions, or a different conditional pricing
+law.  The symmetric prior alone is not a model of an asymmetric average smile.
+\end{remark}
+
+\subsection{Cell masses and normalization}\label{sec:stylised-dispersion}
+\begin{proposition}[All positive moments of normalized cell masses]
+\label{prop:stylised-cell-moments}
+Let \(D\subset\Lambda\) be a nonempty open set.  Then, \(\rho_1\)-almost
+surely, \(0<A(D)\le1\).  Consequently, for every \(q>0\),
+\begin{equation}\label{eq:stylised-cell-moments}
+ 0<\E_{\rho_1}\bigl[A(D)^q\bigr]\le1 .
+\end{equation}
+In particular, there is no positive-moment cutoff at \(4/\gamma^2\).
+This boundedness statement does not determine negative-order moments; the
+latter require the separate GMC and total-mass inputs of
+Lemma~\ref{lem:gmc-ball-moments}.
+\end{proposition}
+
+\begin{proof}
+A shape distributed as \(\rho_1\) is a fully supported probability measure.
+Thus \(0<A(D)\le1\), and \(0<A(D)^q\le1\) gives the moment bound.
+\end{proof}
+
+\input{sections/11-ball-spectrum}
+
+\begin{problem}[Skewness of normalized cell masses]
+\label{prob:stylised-dispersion}
+Let \(D\subset\Lambda\) be a nonempty open set with
+\(\omega_0(D)=\tfrac12\omega_0(\Lambda)\).  Translation invariance and Fubini
+give \(\E_{\rho_1}[A(D)]=\tfrac12\).  Determine
+\[
+ \kappa_3(D)=\E_{\rho_1}\!\left[(A(D)-\tfrac12)^3\right],
+\]
+and, in particular, whether it is zero for every such \(D\).  More strongly,
+determine whether the law of \(A(D)\) is symmetric about \(\tfrac12\).
+Vanishing of \(\kappa_3(D)\) alone would not imply symmetry.
+\end{problem}
+
+\begin{remark}[Why symmetry is not automatic, and a direct diagnostic]
+\label{rem:stylised-dispersion-open}
+Although \(A(\Lambda\setminus D)=1-A(D)\), a spatial reflection need not map
+\(D\) onto its complement.  Thus
+Section~\ref{sec:stylised-symmetry} determines neither \(\kappa_3(D)\) nor the
+full law.  Proposition~\ref{prop:stylised-cell-moments} supplies boundedness,
+not the distribution's shape.
+
+A direct diagnostic samples a zero-mean GFF, forms a GMC approximation and its
+normalized shape, and estimates centered cell-mass moments without simulating
+the diffusion.  Appendix~\ref{app:num-skewness} executes this diagnostic for
+\(D_R=(0,3/4)\times(0,2/3)\).  Each of the 12 configurations from
+\(\gamma\in\{0.4,0.8,1.2,1.6\}\) and \(N\in\{72,144,288\}\) has a positive
+estimated centered third moment, with its pointwise 95\% field-bootstrap
+interval excluding zero.  A half-torus stripe control vanishes to machine
+precision, and the \(N=288\) minus \(N=72\) difference intervals contain zero.
+These finite-spectral findings neither solve
+Problem~\ref{prob:stylised-dispersion} nor prove ultraviolet convergence.
+\end{remark}
+
+\subsection{Sources of asymmetry and an insertion problem}
+\label{sec:stylised-insertions}
+The symmetry obstruction can be relaxed in several distinct ways:
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Marked-point insertions.}  Formally weighting a reference measure
+by vertex operators \(\prod_i e^{\alpha_i\phi(x_i)}\) introduces preferred
+locations and can break translation or reflection symmetry.
+\item \emph{A nonhomogeneous background.}  Fewer isometries or a separately
+specified spatially varying baseline can also break symmetry.
+Dub\'edat--Shen describe curvature-weighted modifications on general compact
+surfaces \cite[Remark 4.1 and Section 4.1]{DS22}, but this is not a fixed-area
+process theorem.
+\item \emph{An external activity clock.}  An exogenous calendar-time change can
+alter temporal dependence without breaking spatial isometry; by itself it does
+not alter the flat average smile or zero average skew.
+\end{enumerate}
+Unit-area quantum spheres with marked insertions provide a related rigorous
+construction \cite{AHS17}, not a flat-torus insertion theorem or an existence
+theorem for the corresponding shape diffusion.
+
+\begin{problem}[Insertions and average shape]\label{prob:stylised-insertions}
+Let \(\fm^{(\alpha,x)}\) be a rigorously renormalized reference measure
+obtained from marked-point vertex-operator weights at
+\(x_1,\ldots,x_n\); the admissible weights and renormalization are part of the
+problem.  Can one construct a fixed-area shape diffusion with invariant
+probability law \(\rho_1^{(\alpha,x)}\)?  If so, when is
+\[
+ (k,\tau)\longmapsto
+ \E_{\rho_1^{(\alpha,x)}}[\rho^\varepsilon_A(k,\tau)]
+\]
+nonconstant, and when is its average \(k\)-skew nonzero?
+\end{problem}
+
+\begin{remark}[Why this is not proved here]\label{rem:stylised-why-open}
+Four separate steps would be required: define the renormalized insertion law
+and its level--shape factorization; establish closability and identify the
+generator without copying Gaussian integration by parts unchanged; prove
+irreducibility or a replacement for uniqueness; and control the normalized
+average profile using estimates for the chosen insertion law.
+Theorem~\ref{thm:generator-identification} and
+Theorem~\ref{thm:irreducible} do not supply these steps for a non-Gaussian
+weighted reference law.
+\end{remark}
+
+\begin{remark}[Numerical and market boundary]\label{rem:stylised-no-numerics}
+We do not present a simulated volatility surface.  The finite-cutoff cell-mass
+moments in Appendix~\ref{app:num-skewness} neither display nor calibrate such a
+surface and cannot identify a mechanism generating surface asymmetry.
+\end{remark}

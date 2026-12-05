@@ -1,0 +1,165 @@
+\section{Setup}\label{sec:setup}
+
+\subsection{Conformal geometry on \texorpdfstring{$\Sigma$}{Sigma}}\label{sec:setup-geometry}
+Let \((\Sigma,g_0)\) be a closed two-dimensional Riemannian surface with Gauss curvature \(K_0\), area form \(\omega_0\), and geometer's Laplacian \(\Delta_0=\operatorname{tr}\nabla^2\).  For a smooth conformal factor \(\phi\), set
+\[
+ g=e^{2\phi}g_0,\qquad \omega_g=e^{2\phi}\omega_0.
+\]
+Then
+\begin{equation}\label{eq:conformal}
+ K_g=e^{-2\phi}(K_0-\Delta_0\phi),
+ \qquad \Delta_g=e^{-2\phi}\Delta_0,
+ \qquad \operatorname{Ric}_g=K_g g.
+\end{equation}
+The normalized deterministic Ricci flow in two dimensions is \(\partial_tg=-2\operatorname{Ric}_g-2\lambda g\), or
+\[
+ \partial_t\phi=e^{-2\phi}(\Delta_0\phi-K_0)-\lambda .
+\]
+These identities use the Dub\'edat--Shen sign convention: \(\lambda\ge0\)
+is a damping parameter, consistent with the drift \(-2\lambda V\dd t\) in
+\eqref{eq:ds-level}, rather than a claim that this is every author's
+area-normalized Ricci-flow convention.  They motivate the drift but are not
+used as a substitute for the measure-valued definition below.
+
+All new analytic and probabilistic results concern the flat torus \(\Lambda=\T^2\), with \(K_0=0\).  We write \(\Sigma\) when a formula has a smooth general-surface interpretation and \(\Lambda\) when a theorem uses the Dub\'edat--Shen construction.  The parameter conventions are
+\begin{equation}\label{eq:parameters}
+ \phi=\frac{\gamma}{2}X,\qquad \sigma=\sqrt\pi\,\gamma,
+ \qquad Q=\frac2\gamma+\frac\gamma2,
+ \qquad a_\sigma=\frac{Q\gamma}{2}=1+\frac{\gamma^2}{4}
+ =1+\frac{\sigma^2}{4\pi}.
+\end{equation}
+The subcritical GMC range is \(0<\gamma<2\), equivalently \(0<\sigma<2\sqrt\pi\).  The symbol \(\sigma\) is always the geometric noise strength and never the market function \(\sigma_{\mathrm{imp}}\).
+
+\subsection{The LCFT measure and the Dub\'edat--Shen weak solution}\label{sec:setup-ds}
+Let \(\mu\) be the law of the zero-mean GFF \(\phi_0\) on the flat torus, in a fixed standard Borel negative-Sobolev field space \(\Phi_0\).  Its covariance operator is
+\begin{equation}\label{eq:gff-cov}
+ K=\Cov_\mu=\frac{\sigma^2}{2}(-\Delta)^{-1}
+\end{equation}
+on mean-zero test functions.  Write \(\widehat\mu=\dd u\otimes\mu\) on fields \(\phi=u+\phi_0\), where \(u\in\R\) is the spatial zero mode.  This is a measure, not a probability measure, because the zero mode carries Lebesgue measure \cite[Equation (2.20)]{DS22}.
+
+For \(\phi\in\Phi_0+u\), let \(M_\phi\) denote the subcritical GMC measure formally written \(:e^{2\phi}\omega_0:\).  A mollified construction uses Wick normalization; the continuum measure is almost surely finite, nonzero, atomless, fully supported, and singular with respect to \(\omega_0\) \cite[Theorems 2.1, 2.11 and Section 2]{RV14}.  Constant shifts have the exact covariance
+\begin{equation}\label{eq:gmc-shift}
+ M_{\phi+c}=e^{2c}M_\phi,\qquad c\in\R.
+\end{equation}
+Berestycki--Sheffield--Sun constructed a measurable recovery map from the Liouville measure to its underlying field, up to the constant-mode convention \cite[Theorem 1.1]{BSS23}.  Appendix \ref{app:gff} uses this map to identify normalized measures with zero-mean fields on a full-measure Borel set.
+
+For \(\lambda\ge0\), define
+\begin{equation}\label{eq:nu-lambda}
+ \nu_\lambda(\dd\phi)=e^{-\lambda M_\phi(1)/\sigma^2}\widehat\mu(\dd\phi),
+ \qquad \fm_\lambda=M_*\nu_\lambda .
+\end{equation}
+Dub\'edat--Shen proved the required integrability for \(\lambda>0\) in Lemma 2.5 and constructed the associated Dirichlet form and process on the flat torus \cite[Lemmas 2.5 and 3.8, Propositions 3.9--3.10]{DS22}.  The measure \(\fm_\lambda\) is a \emph{symmetrizing} measure.  It is not called an invariant measure: invariance would imply conservatism of the symmetric semigroup, whereas the total mass reaches zero in finite time \cite[Corollary 3.15]{DS22}.
+
+For smooth \(f,h\), the area process \(A_t\) satisfies, before its extinction time \(\tau\),
+\begin{align}
+ \dd A_t(f)&=2\{\omega_0(f\Delta\phi_t)-\lambda A_t(f)\}\dd t+\dd M_t^f,
+ \label{eq:ds-area}\\
+ \dd[M^f,M^h]_t&=4\sigma^2A_t(fh)\dd t,
+ \qquad \phi_t=\cM^{-1}(A_t).
+ \label{eq:ds-qv}
+\end{align}
+Its total mass \(V_t=A_t(1)\) is
+\begin{equation}\label{eq:ds-level}
+ \dd V_t=-2\lambda V_t\dd t+2\sigma\sqrt{V_t}\dd\beta_t,
+ \qquad 0\le t<\tau,
+\end{equation}
+and zero is absorbing.  These are the flat-torus statements of Dub\'edat--Shen \cite[Theorem 1.2, Lemmas 3.12--3.14 and Corollary 3.15]{DS22}.  For fixed \(t>0\) and quasi-every initial condition, the living-state subprobability kernel \(\mathbb P_z(A_t\in\cdot,\ t<\tau)\) is absolutely continuous with respect to \(\fm_\lambda\), in the fixed-time marginal sense used later; after extinction the area state is zero \cite[Theorem 1.2 and the following remark]{DS22}.
+
+The displayed area SDE and the fixed-time living-state kernel are Dub\'edat--Shen inputs.  The zero-damping minimal closed form and its regularity are supplied separately by the local comparison in Appendix~\ref{app:product}; the intrinsic product theorem does not infer them solely from the coordinate SDE.  The radial equation is used with \(\lambda\ge0\), including the deterministic reparameterization in Corollary~\ref{cor:positive-damping-reparameterization}.
+
+\begin{scopebox}
+\textbf{General compact surfaces.}  Dub\'edat--Shen describe modifications involving \(a_\sigma K_0\) and explain that the remaining arguments can be adapted \cite[Remark 4.1 and Section 4.1]{DS22}.  This paper does not use that discussion as an existence theorem.  In particular, no fixed-area process on a general compact surface is claimed.
+\end{scopebox}
+
+\subsection{Area measure and the level/shape split}\label{sec:setup-split}
+Let \(\cX=\cM_+(\Lambda)\setminus\{0\}\), equipped with the weak topology, and let \(\cX_1=\cP(\Lambda)\).  Every \(A\in\cX\) has the unique decomposition
+\begin{equation}\label{eq:level-shape}
+ A=VB,\qquad V=A(1)>0,\qquad B=A/V\in\cX_1.
+\end{equation}
+We call \(V\) the \emph{level} and \(B\) the \emph{shape}.  The zero-mode shift and area scaling are
+\[
+ S_c\phi=\phi+c,\qquad \Theta_cA=e^{2c}A.
+\]
+Equation \eqref{eq:gmc-shift} gives \(M\circ S_c=\Theta_c\circ M\).
+
+For a zero-mean field \(\phi_0\), define
+\begin{equation}\label{eq:shape-map}
+ W(\phi_0)=M_{\phi_0}(1),\qquad
+ \cB(\phi_0)=\frac{M_{\phi_0}}{W(\phi_0)},\qquad
+ \rho_1=\cB_*\mu .
+\end{equation}
+Thus \(\rho_1\) is a probability measure on \(\cX_1\).  It is the law of a normalized implied-variance \emph{area measure} in the later modeling interpretation, not the law of a pointwise implied volatility surface.
+
+The unit-area simplex \(\cP(\Lambda)\) is compact and metrizable because \(\Lambda\) is compact \cite[Chapters 1--2, especially Theorem 6.4]{Billingsley99}.  This compactness will give relative compactness of shape paths, but it says nothing about uniqueness of their subsequent limits.
+
+\subsection{Notation and normalization table}\label{sec:setup-notation}
+For a smooth cylinder function
+\begin{equation}\label{eq:cylinder}
+ F(B)=q(B(f_1),\ldots,B(f_n)),
+ \qquad q\in C^2,\quad f_i\in C^\infty(\Lambda),
+\end{equation}
+write
+\[
+ q_i=\partial_iq,\qquad q_{ij}=\partial_{ij}q,\qquad
+ \nabla_BF=\sum_iq_i f_i,
+\]
+and
+\[
+ \Cov_B(u,v)=B(uv)-B(u)B(v),\qquad
+ \Var_B(u)=\Cov_B(u,u).
+\]
+The algebra \(\cA\) consists of continuous smooth cylinder functions, together with constants.  When closability is transferred from the full area form, the finite-dimensional profiles are chosen with compact support in the shape coordinates as required by the Dub\'edat--Shen cylinder kernel \cite[Definition 2.2, Equation (2.25), and Lemma 3.1]{DS22}.
+
+We use one analytic normalization consistently:
+\begin{equation}\label{eq:main-form-intro}
+ \fE(F,G)=2\sigma^2\int_{\cX_1}
+ \Cov_B(\nabla_BF,\nabla_BG)\,\rho_1(\dd B).
+\end{equation}
+The measure \(\fm_1=\tfrac12\rho_1\) appears in the polar decomposition.  If an auxiliary form is needed on \(L^2(\fm_1)\), it is explicitly labeled
+\[
+ \fE_{\fm_1}(F,G)=2\sigma^2\int\Cov_B(\nabla_BF,\nabla_BG)\,\fm_1(\dd B),
+ \qquad \fE=2\fE_{\fm_1}.
+\]
+Multiplying the reference measure and the form by the same positive factor leaves the associated generator and process unchanged.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Standing conventions.  The distinction between \(\rho_1\) and \(\fm_1\) is maintained in every integral.}
+\begin{tabular}{lll}
+\toprule
+Symbol & Meaning & Normalization or range\\
+\midrule
+\(A\) & positive finite area measure & \(A\in\cX\)\\
+\(V=A(1)\) & total-area level & \(0<V<\infty\) before extinction\\
+\(B=A/V\) & normalized shape & \(B\in\cX_1\)\\
+\(\mu\) & zero-mean GFF law & covariance \((\sigma^2/2)(-\Delta)^{-1}\)\\
+\(\rho_1=\cB_*\mu\) & normalized GMC shape law & \(\rho_1(\cX_1)=1\)\\
+\(\fm_1\) & unit-area section in polar coordinates & \(\fm_1=\tfrac12\rho_1\)\\
+\(\fm_\lambda\) & LCFT symmetrizing measure & not asserted invariant\\
+\(\lambda\) & LCFT/SRF damping parameter & \(\lambda\ge0\)\\
+\(a_\sigma\) & general-surface parameter & \(1+\sigma^2/(4\pi)\)\\
+\(\fE\) & main fixed-area form & reference measure \(\rho_1\)\\
+\(\sigma\) & SRF noise strength & \(0<\sigma<2\sqrt\pi\)\\
+\(\gamma\) & Liouville parameter & \(\sigma=\sqrt\pi\gamma\), \(0<\gamma<2\)\\
+\(g,\ A=2+g/2\) & GMC dimension parameters & \(g=\gamma^2\); this \(A\) is not an area measure\\
+\(\sigma_{\mathrm{imp}}\) & market volatility in a smooth encoding & distinct from \(\sigma\)\\
+\(H_t\) & intrinsic shape clock & \(\int_0^tV_s^{-1}\dd s\)\\
+\(\Theta_s\) & inverse clock & \(H^{-1}(s)\)\\
+\(\widetilde C_s\) & time-changed SRF shape & \(B_{\Theta_s}\), distinct from \(C_s\)\\
+\(C_s\) & fixed-area diffusion & independent form construction\\
+\(R_s,\ r_s\) & intrinsic radial processes & original SRF, independent comparison\\
+\(h_t\) & comparison calendar inverse & \(h_t=(\int_0^\cdot r_u\dd u)^{-1}(t)\)\\
+\(S_v,\ J_{v,a}\) & survival and killed-clock transform & zero damping in Section~\ref{sec:survival-mixing}\\
+\(\mathscr M_{v,t}(a)\) & conditional clock multiplier & \(J_{v,a}/S_v\)\\
+\(d(a)\) & radial clock exponent & \((\sqrt{1+2a/\sigma^2}-1)/2\)\\
+\(\lambda_1\) & fixed-area spectral gap & distinct from damping \(\lambda\)\\
+\(\eta(p)\) & shrinking-ball moment exponent & negative logarithmic moment rate\\
+\(I(\beta)\) & moving-threshold exponent & \((A-\beta)_+^2/(2g)\)\\
+\(\tau\) & original-time extinction & \(V_\tau=0\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The parameter conversion in \eqref{eq:parameters} also yields \(a_\sigma=1+\sigma^2/(4\pi)\).  It is included to prevent confusion with the general-surface literature, but no general-surface process theorem is inferred from it.

@@ -1,0 +1,416 @@
+\section{A pricing bridge and implied-volatility formulas}\label{sec:pricing}
+
+The preceding sections define no option price.  This section adds a separate,
+falsifiable modeling layer.  Its formulas are not unconditional consequences
+of SRF, LCFT, the plateau theorem or the spectral gap.  The exact Black--Scholes
+mixture is the primary interface; Taylor formulas are local approximations.
+
+\subsection{Normalized Black--Scholes convention}\label{sec:pricing-bs}
+Normalize the forward to \(1\), absorb the discount factor into the price, and
+set \(K=e^k\).  For total log-return variance \(w>0\), define
+\begin{equation}\label{eq:pricing-bs}
+ \BS(k,w)=N(d_1)-e^kN(d_2),
+ \qquad d_{1,2}=-\frac{k}{\sqrt w}\pm\frac12\sqrt w ,
+\end{equation}
+where \(N\) is the standard normal distribution function.  We also write
+\(\BS(k,\tau;v):=\BS(k,\tau v^2)\) for annualized volatility \(v\).  Thus the
+total variance entering the price is \(\tau v^2\).
+
+\begin{assumption}[P1: effective-variance pricing map]
+\label{ass:P1}
+At the pricing time, exogenously specify a level \(\ell>0\), reference
+volatility \(\sigma_*>0\), resolution \(\varepsilon>0\), and a conditional
+pricing law \(\mathbb Q\) on normalized shapes \(A\).  The level may be the
+current total area \(V_t\) or a separately calibrated effective level; neither
+choice is supplied by \(\rho_1\).  For every quotation coordinate
+\((k,\tau)\), define the effective annualized log-return variance by
+\begin{equation}\label{eq:P1-effective-variance}
+ \Xi_{\varepsilon,\tau}(A;k\mid\ell)
+ :=\sigma_*^2\ell\,\rho_\varepsilon^A(k,\tau)
+ =\sigma_*^2\ell
+ \frac{A\bigl(\varrho_\varepsilon((k,\tau)-\cdot)\bigr)}
+ {\omega_0(\varrho_\varepsilon)}
+ \qquad\text{under P1},
+\end{equation}
+and define the discounted forward call price by
+\begin{equation}\label{eq:P1-price}
+ C_{\mathbb Q}(k,\tau)
+ =\E_{\mathbb Q}\!\left[
+ \BS\!\left(k,\tau;\sqrt{\Xi_{\varepsilon,\tau}(A;k\mid\ell)}
+ \right)\right]
+ =\E_{\mathbb Q}[\BS(k,\tau\Xi_{\varepsilon,\tau})]
+ \qquad\text{under P1}.
+\end{equation}
+For a smooth positive density of a single shape (equivalently, a Dirac conditional pricing law), P1 returns to the area encoding \(\sigma_{\rm imp}^2=\sigma_*^2\ell\rho\).  A general mixed price instead requires the Black--Scholes inverse; no pointwise Radon--Nikodym density is inferred from the singular continuum state.
+\end{assumption}
+
+The dimensions are \([\sigma_*^2]=(\text{time})^{-1}\),
+\([\ell\rho_\varepsilon^A]=1\), and \([\tau\Xi]=1\).  P1 fixes the level,
+resolution and conditional law explicitly; none is hidden in the normalized
+shape.
+
+\begin{remark}[T1: the symmetry-test law is not a market assertion]
+\label{rem:pricing-T1}
+The special choice \(\mathbb Q=\rho_1\), with fixed \(\ell\), is used only to
+test Corollaries~\ref{cor:stylised-flat} and \ref{cor:stylised-skew}.  It does
+not assert that \(\rho_1\) is a conditional risk-neutral market pricing law.
+An asymmetric market fit requires another conditional law or an additional
+baseline, and is then not constrained by the \(\rho_1\) symmetry test.
+\end{remark}
+
+\begin{remark}[T2: local expansion regularity]\label{rem:pricing-T2}
+A concrete small-dispersion regime is a family
+\(\Xi=m_1+\delta Y\) with \(m_1>0\), bounded fourth moments of \(Y\), and total
+variances confined to a compact interval \(0<w_-\le w\le w_+\).  On such an
+interval, the required Black--Scholes derivatives are bounded and \(\BS_w\) is
+bounded away from zero.  The three-moment expansion below is understood in
+this \(\delta\)-small regime, with local differentiation near \(k=0\); it is
+not a uniform large-dispersion or all-strike approximation.  At fixed
+\(\varepsilon\), \eqref{eq:stylised-resolved} gives positive lower and finite
+upper bounds for \(\rho_\varepsilon^A\), so fixed bounded \(\ell\) gives all
+required moments.  Approximating the smile's slope and curvature additionally
+requires control of strike derivatives of the remainder; no such uniform error
+bound is claimed here.
+\end{remark}
+
+\subsection{Exact price and implied-volatility interface}
+\label{sec:pricing-exact}
+\begin{proposition}[Exact interface, under P1]\label{prop:pricing-exact}
+Under P1, the computational pricing map is
+\begin{equation}\label{eq:pricing-integral}
+ C_{\mathbb Q}(k,\tau)
+ =\int\BS\bigl(k,\tau\Xi_{\varepsilon,\tau}(A;k\mid\ell)\bigr)
+ \,\mathbb Q(\dd A)
+ \qquad\text{under P1}.
+\end{equation}
+Whenever this mixture lies in the Black--Scholes price range, define
+\begin{equation}\label{eq:pricing-inverse}
+ \sigma_{\rm imp}(k,\tau)
+ :=\BS^{-1}\!\bigl(C_{\mathbb Q}(k,\tau);k,\tau\bigr),
+ \qquad
+ \BS\bigl(k,\tau\sigma_{\rm imp}^2(k,\tau)\bigr)
+ =C_{\mathbb Q}(k,\tau)
+ \qquad\text{under P1}.
+\end{equation}
+The inverse is the strictly monotone one-dimensional price-to-volatility
+inverse, not a Radon--Nikodym density recovered from the singular continuum
+state.
+\end{proposition}
+
+\begin{proof}
+Equation \eqref{eq:pricing-integral} restates P1, and
+\eqref{eq:pricing-inverse} applies strict monotonicity of Black--Scholes price
+in volatility.  No additional continuum-density claim is used.
+\end{proof}
+
+\subsection{The local three-moment implied-variance formula}
+\label{sec:pricing-three-moments}
+Fix \((k,\tau)\), and under P1 and T2 write \(\Xi\) for
+\(\Xi_{\varepsilon,\tau}(A;k\mid\ell)\).  Define the mean and the second and
+third central moments by
+\begin{equation}\label{eq:pricing-moments}
+ m_1=\E_{\mathbb Q}\Xi,\qquad
+ m_2=\E_{\mathbb Q}(\Xi-m_1)^2,\qquad
+ m_3=\E_{\mathbb Q}(\Xi-m_1)^3
+ \qquad\text{under P1}.
+\end{equation}
+Thus \(W=\tau\Xi\) has mean \(w_0=\tau m_1\), variance \(\tau^2m_2\), and
+third central moment \(\tau^3m_3\).
+
+\begin{proposition}[Three-moment inversion, under P1 and T2]
+\label{prop:pricing-three-moments}
+Expanding \(\BS(k,w)\) about \(w_0=\tau m_1\) gives
+\begin{equation}\label{eq:pricing-price-expansion}
+ C_{\mathbb Q}
+ =\BS(k,w_0)+\frac12\BS_{ww}\tau^2m_2
+ +\frac16\BS_{www}\tau^3m_3+R_C
+ \qquad\text{under P1},
+\end{equation}
+where \(R_C\) begins with fourth-order central deviations locally.  For the
+implied total variance \(\widehat w=\tau\sigma_{\rm imp}^2\), inversion at the
+same order gives
+\begin{equation}\label{eq:pricing-w-expansion}
+ \widehat w=w_0+a(k,w_0)\tau^2m_2+b(k,w_0)\tau^3m_3+\cdots
+ \qquad\text{under P1},
+\end{equation}
+with the explicit coefficients
+\begin{equation}\label{eq:pricing-a}
+ a(k,w):=\frac{\BS_{ww}}{2\BS_w}
+ =\frac{4k^2-w^2-4w}{16w^2}
+ =\frac{k^2}{4w^2}-\frac1{16}-\frac1{4w}
+ \qquad\text{under P1},
+\end{equation}
+and
+\begin{equation}\label{eq:pricing-b}
+ b(k,w):=\frac{\BS_{www}}{6\BS_w}
+ =\frac{16k^4-8k^2w^2-96k^2w+w^4+8w^3+48w^2}{384w^4}
+ \qquad\text{under P1}.
+\end{equation}
+Consequently, the implied annualized variance proxy and volatility proxy are
+\begin{equation}\label{eq:pricing-three-moment-proxy}
+ \mathcal V(k,\tau):=
+ m_1+\tau a(k,\tau m_1)m_2+\tau^2b(k,\tau m_1)m_3,
+ \qquad
+ \sigma_{\rm imp}(k,\tau)\approx\sqrt{\mathcal V(k,\tau)}
+ \qquad\text{under P1}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Under P1, \(C_{\mathbb Q}=\E_{\mathbb Q}\BS(k,\tau\Xi)\).  Taylor expansion
+in total variance gives \eqref{eq:pricing-price-expansion}.  Comparing with a
+Taylor expansion of \(\BS(k,\widehat w)\) yields
+\eqref{eq:pricing-w-expansion}.  Direct differentiation of
+\eqref{eq:pricing-bs} gives \eqref{eq:pricing-a}--\eqref{eq:pricing-b}, and
+division of \(\widehat w\) by \(\tau\) gives
+\eqref{eq:pricing-three-moment-proxy}.
+\end{proof}
+
+When \(m_j\) depends on \(k\), the argument \(w_0=\tau m_1(k,\tau)\) also
+depends on \(k\).  The proxy is not the exact inverse and may fail when the
+higher-order remainder or positivity of \(\mathcal V\) is not controlled.
+
+\subsection{Level, skew and curvature near the money}
+\label{sec:pricing-smile}
+\begin{corollary}[Local smile formula, under P1 and T2]
+\label{cor:pricing-smile}
+Let \(\mathcal V_0=\mathcal V|_{k=0}\),
+\(\mathcal V_1=\partial_k\mathcal V|_{k=0}\), and
+\(\mathcal V_2=\partial_k^2\mathcal V|_{k=0}\).  Then, locally near \(k=0\),
+\begin{equation}\label{eq:pricing-local-smile}
+ \sigma_{\rm imp}(k,\tau)
+ \approx L_\tau+S_\tau\frac{k}{\tau}
+ +Q_\tau\left(\frac{k}{\tau}\right)^2
+ \qquad\text{under P1},
+\end{equation}
+where
+\begin{equation}\label{eq:pricing-local-coefficients}
+ L_\tau=\sqrt{\mathcal V_0},\qquad
+ S_\tau=\frac{\tau\mathcal V_1}{2\sqrt{\mathcal V_0}},\qquad
+ Q_\tau=\tau^2\left(
+ \frac{\mathcal V_2}{4\sqrt{\mathcal V_0}}
+ -\frac{\mathcal V_1^2}{8\mathcal V_0^{3/2}}\right)
+ \qquad\text{under P1}.
+\end{equation}
+The derivatives \(\mathcal V_1,\mathcal V_2\) include both the strike
+dependence of \(m_j\) and that of \(w_0=\tau m_1\).  If only terms linear in
+the centered moments are retained, write \(u=\mathcal V-m_1\) and use
+\(\sqrt{\mathcal V}=\sqrt{m_1}+u/(2\sqrt{m_1})+O(u^2)\), then take the
+second-order Taylor expansion in \(k\) of the displayed right side.  In
+particular, \(\mathcal V_1^2=(m_1')^2+2m_1'u'+(u')^2\): the first term is a
+baseline contribution and the second is linear in \(u\), so the whole square
+must not be discarded as being universally second order.
+\end{corollary}
+
+\begin{proof}
+Under P1, apply a second-order Taylor expansion in \(k\) to
+\eqref{eq:pricing-three-moment-proxy}, followed by the square-root expansion,
+and rescale \(k\) by \(\tau\).
+\end{proof}
+
+If \(m_1,m_2,m_3\) are frozen as functions of \(k\) at fixed \(\tau\), then
+\(a\) and \(b\) are even in \(k\).  Hence \(\mathcal V_1=0\) and
+\(S_\tau=0\) under P1: mixing one random variance law independently across
+strikes does not itself create ATM skew.  Nonzero skew must come from the
+strike dependence of \(m_j\) or from an additional underlying--variance
+correlation structure not introduced here.
+
+\subsection{Jensen direction and the \texorpdfstring{$\mathbb Q=\rho_1$}{Q=rho1} symmetry test}
+\label{sec:pricing-symmetry}
+For fixed \(k,\tau\), put \(w=\tau\sigma^2\) and
+\(\BS_w=\varphi_{\rm N}(d_1)/(2\sqrt w)\), where \(\varphi_{\rm N}\) is the
+standard normal density.  Direct differentiation gives
+\begin{equation}\label{eq:pricing-bs-curvature}
+ \frac{\partial^2\BS}{\partial\sigma^2}
+ =2\tau\BS_w\left(\frac{k^2}{w}-\frac w4\right).
+\end{equation}
+Thus Black--Scholes price is locally concave in volatility when
+\(4k^2<w^2\) and locally convex when \(4k^2>w^2\); there is no universal
+Jensen direction across all strikes.  At \(k=0\),
+\(\BS(0,\tau;\sigma)=2N(\sigma\sqrt\tau/2)-1\) is strictly concave in
+\(\sigma\).
+
+\begin{proposition}[ATM Jensen bounds, under P1]\label{prop:pricing-jensen}
+Under P1, let \(\Sigma=\sqrt\Xi\).  Then
+\begin{equation}\label{eq:pricing-atm-jensen}
+ \sigma_{\rm imp}(0,\tau)
+ \le\E_{\mathbb Q}\sqrt\Xi
+ \le\sqrt{\E_{\mathbb Q}\Xi}=\sqrt{m_1}
+ \qquad\text{under P1},
+\end{equation}
+with the second inequality strict for nondegenerate \(\Xi\).  More generally,
+a convex-order comparison reverses under a common concavity region and has the
+opposite direction under a common convexity region; no sign is universal when
+the support crosses the two regions.
+\end{proposition}
+
+\begin{proof}
+ATM concavity and Jensen give
+\(\E_{\mathbb Q}\BS(0,\tau;\Sigma)\le
+\BS(0,\tau;\E_{\mathbb Q}\Sigma)\).  Strict monotonicity identifies the
+corresponding implied volatility, and Jensen for the square root gives the
+second inequality.
+\end{proof}
+
+For the symmetry test only, now take \(\mathbb Q=\rho_1\) and fixed
+\(\ell,\sigma_*,\varepsilon\), as in T1.  Under P1, translation invariance
+makes \(m_1\) constant on \(\Lambda\), and boundedness at fixed resolution
+makes \(m_2,m_3\) translation invariant as well.  If \(k\mapsto-k\) is an
+isometry, reflection gives \(m_j(k,\tau)=m_j(-k,\tau)\); since \(a,b\) are
+even in \(k\), \eqref{eq:pricing-local-coefficients} yields
+\(\mathcal V_1=0\) and \(S_\tau=0\) under P1.
+
+This conclusion can also be checked without the three-moment truncation.  The
+algebraic identity
+\(\BS(-k,w)=1-e^{-k}+e^{-k}\BS(k,w)\), together with
+\(\Xi(k)\overset{\mathrm d}=\Xi(-k)\), gives the corresponding reflection
+relation for the mixed price.  Uniqueness of the Black--Scholes inverse then
+gives even implied total variance and zero ATM first derivative under P1.
+These are distribution-level statements, not symmetry of each shape
+realization.  The final inverted surface need not be completely flat:
+Corollary~\ref{cor:stylised-flat} constrains the average resolved variance
+field, not every nonlinear functional obtained after mixing and inversion.
+
+\subsection{Limits and arbitrage status}\label{sec:pricing-limits}
+Under P1, fixed \(\varepsilon\) and bounded \(\ell\) make \(\Xi\) bounded.
+Hence, for fixed \(k\),
+\begin{equation}\label{eq:pricing-short-end}
+ C_{\mathbb Q}(k,\tau)\to(1-e^k)_+,
+ \qquad \tau\sigma_{\rm imp}^2(k,\tau)\to0
+ \quad(\tau\downarrow0)
+ \qquad\text{under P1}.
+\end{equation}
+If \(\mathbb Q,\ell,\varepsilon\) are fixed, smoothness of the mollifier also
+gives \(\Xi_{\varepsilon,\tau}(A;0\mid\ell)\to
+\Xi_{\varepsilon,0}(A;0\mid\ell)\) uniformly in \(A\), with positive finite
+upper and lower bounds.  The ATM expansion
+\(\BS(0,\tau;\sigma)=\sigma\sqrt\tau/\sqrt{2\pi}+O(\sigma^3\tau^{3/2})\),
+applied both to the mixture and to its constant-volatility inverse, therefore
+yields
+\begin{equation}\label{eq:pricing-atm-short-end}
+ \sigma_{\rm imp}(0,\tau)
+ =\E_{\mathbb Q}\sqrt{\Xi_{\varepsilon,\tau}(A;0\mid\ell)}+O(\tau)
+ \longrightarrow
+ \E_{\mathbb Q}\sqrt{\Xi_{\varepsilon,0}(A;0\mid\ell)}
+ \qquad\text{under P1}.
+\end{equation}
+If the pricing law, level or resolution changes with \(\tau\), the corresponding
+convergence must be assumed separately.
+
+The coefficients \eqref{eq:pricing-a}--\eqref{eq:pricing-b} remain singular as
+\(w_0=\tau m_1\to0\), so the three-moment formula is not a uniform short-end
+smile approximation, especially for fixed nonzero \(k\) or across a
+nonshrinking strike neighbourhood.  This coefficient singularity does not
+contradict the exact ATM limit in \eqref{eq:pricing-atm-short-end}.  On the
+compact parameter torus, \(\tau\to\infty\) is not an existing state-space limit.
+
+\begin{scopebox}
+\textbf{Static arbitrage is not established by P1.}  Positivity of every
+\(\Xi\) does not prove calendar or butterfly no-arbitrage;
+Proposition~\ref{prop:positive-not-arbitrage} already separates positivity
+from calendar constraints.  Each P1 calibration must separately verify
+convexity of call prices in strike and the maturity constraints on total
+variance, as well as the complete chosen static-arbitrage criterion.  A failed
+check rejects that calibration.  The spectral gap, plateau theorem, Ricci
+drift and LCFT symmetry do not perform this verification.
+\end{scopebox}
+
+P1 alone does not determine ultraviolet behavior: the next subsection gives a
+fixed-calibration counterexample to any universal limit, a weak-convergence
+sufficient condition, and a special baseline degeneration.  A common
+risk-neutral underlying, level identification, uniform expansion error control,
+nondegenerate cross-resolution calibration and empirical validation remain
+separate requirements.  The measure diagnostics of
+Section~\ref{sec:multifractal} remain cell-mass diagnostics and are not
+substitutes for any of these checks.
+
+
+\subsection{Finite-horizon risk-neutral compatibility}\label{sec:pricing-compatibility}
+P1 is a quotation-map assumption, not an underlying asset model.  The following equivalence is an additional statement about its complete call curves.  Because the torus quotation window does not determine extreme-strike behavior, we explicitly assume that P1 has been extended to all \(K=e^k>0\).  A finite window alone supplies no such extension.
+
+\begin{theorem}[Finite-horizon compatibility, under P1 and a full-strike extension]
+\label{thm:finite-horizon-compatibility}
+Fix \(0<\tau_1<\cdots<\tau_n\) and let \(c_i(K)=C(\log K,\tau_i)\).  The following are equivalent:
+\begin{enumerate}[label=(\roman*)]
+\item There are a common probability space and a nonnegative integrable discounted martingale \((S_i)_{i=0}^n\), with \(S_0=1\), such that
+\(\mathbb E[(S_i-K)^+]=c_i(K)\) for every \(i,K\).
+\item There are mean-one probability laws \(\mu_i\) on \([0,\infty)\) such that
+\begin{equation}\label{eq:finite-horizon-call-order}
+ c_i(K)=\int(x-K)^+\,\mu_i(\dd x),
+ \qquad \mu_i\preceq_{\rm cx}\mu_{i+1}
+ \qquad\text{under P1}.
+\end{equation}
+\end{enumerate}
+The martingale need not be Markov, continuous or unique, and it need not be driven by SRF.
+\end{theorem}
+
+\begin{proof}
+For (i)\(\Rightarrow\)(ii), take \(\mu_i=\operatorname{Law}(S_i)\).  Martingale expectations give mean one, and conditional Jensen gives convex order.  For (ii)\(\Rightarrow\)(i), Strassen's martingale-coupling theorem \cite[Theorem 8]{Strassen65} gives adjacent kernels satisfying \(\mathbb E[S_{i+1}\mid S_i]=S_i\).  Compose these finitely many kernels and set \(S_0=1\).  A piecewise-constant interpolation gives no continuous-time or infinite-horizon claim.  The shape variable may be taken as an independent, nontraded mark; this does not identify its law with a risk-neutral SRF mechanism.
+\end{proof}
+
+The call representation entails decreasingness, convexity, \(-c'_+(K)\in[0,1]\), \(c(0+)=1\), and \(c(+\infty)=0\).  Conversely, a candidate differential curve must be checked for total mass, first moment and endpoint escape; the integral condition in (ii) is the exact requirement.  Calendar comparison in this normalization is \(c_i(K)\le c_{i+1}(K)\) for every \(K\), equivalent to convex order because the means agree.  Positivity of \(\Xi\) and Black--Scholes mixing do not prove any of these conditions.
+
+\begin{remark}[A deliberately low-information compatible example]
+\label{rem:gbm-compatibility}
+Let \(A_0=\omega_0/\omega_0(\Lambda)\) and \(\mathbb Q=\delta_{A_0}\).  Then \(\rho_\varepsilon^{A_0}(x)=1/\omega_0(\Lambda)\) is independent of \(x,\varepsilon\).  Put \(v^2=\sigma_*^2\ell/\omega_0(\Lambda)\) and
+\[
+ S_t=\exp(vW_t-\tfrac12v^2t).
+\]
+This is a positive discounted martingale with mean one, and its lognormal call price is exactly \(\BS(k,\tau v^2)\), hence the P1 price in this degenerate case.  It proves only that the compatibility class is nonempty; it is not an SRF-driven asset theorem.
+\end{remark}
+
+\subsection{Ultraviolet limits and cross-resolution consistency}\label{sec:pricing-uv}
+For \(\varepsilon_n\downarrow0\), a common coupling specifies, on one probability space, shapes \(A_n\sim\mathbb Q_{\varepsilon_n}\) and measurable levels \(\ell_n>0\), so that
+\(\Xi_n=\sigma_*^2\ell_n\rho_{\varepsilon_n}^{A_n}(k,\tau)\) is jointly defined.  Separate choices of \(\mathbb Q_\varepsilon\) at different resolutions do not constitute such a model.  Common coupling is required for pathwise limits, joint quotation limits and a single dynamic market interpretation.  For the single-quote expectation in Theorem~\ref{thm:uv-weak-convergence}, only the marginal law of effective total variance at each resolution is needed.
+
+\begin{proposition}[No universal UV limit even at fixed calibration]
+\label{prop:uv-counterexample}
+There are a single probability shape \(A\), fixed \(\ell,\sigma_*\), a fixed quote \((k_0,\tau_0)\) with \(\tau_0>0\), and heat-kernel resolutions \(\varepsilon_n\downarrow0\) such that, under P1 with \(\mathbb Q=\delta_A\), the effective variances converge along alternating subsequences to two different positive numbers.  Consequently, the P1 price and implied volatility have no limit.
+\end{proposition}
+
+\begin{proof}[Proof: the alternating-annulus mechanism]
+Choose \(r_n\downarrow0\) with \(r_{n+1}/r_n\to0\), let \(D_n=\{r_{n+1}<d(y,x_0)\le r_n\}\), and define \(h=2\) on even \(D_n\), \(h=1\) on odd \(D_n\), and \(h=1\) outside.  Set \(A=Z^{-1}h\,\omega_0\), where \(Z=\int h\,\dd\omega_0\).  With \(\varepsilon_n=\sqrt{r_nr_{n+1}}\), the heat mass in \(D_n\) tends to one: its mass below \(r_{n+1}\) is \(O((r_{n+1}/\varepsilon_n)^2)\), while its mass beyond \(r_n\) is exponentially small in \((r_n/\varepsilon_n)^2\).  Therefore
+\(\rho_{\varepsilon_n}^A(x_0)\to2/Z\) along even \(n\) and \(1/Z\) along odd \(n\).  Strict monotonicity of Black--Scholes in total variance gives different price limits, and continuous inversion gives different implied volatilities.  Appendix~\ref{app:pricing-uv} writes the full tail estimates.  This single-quote counterexample makes no whole-surface arbitrage claim.
+\end{proof}
+
+\begin{theorem}[Weak effective-total-variance convergence is sufficient]
+\label{thm:uv-weak-convergence}
+Fix \(k\in\mathbb R\) and \(\tau>0\).  Suppose \(W_n=\tau\Xi_n\Rightarrow W\) for a finite random variable \(W\ge0\), and define \(C_n=\mathbb E\BS(k,W_n)\) and \(C=\mathbb E\BS(k,W)\).  Then
+\begin{equation}\label{eq:uv-price-continuity}
+ C_n\longrightarrow C
+ \qquad\text{under P1}.
+\end{equation}
+If \((1-e^k)^+<C<1\), the implied total variances and implied volatilities converge to the corresponding finite positive limits.  If \(C=(1-e^k)^+\), the implied total variance tends to zero.  No uniform integrability of \(W_n\) is required.
+\end{theorem}
+
+\begin{proof}
+The map \(w\mapsto\BS(k,w)\), extended at zero by \((1-e^k)^+\), is bounded and continuous on \([0,\infty)\).  Weak convergence therefore gives \eqref{eq:uv-price-continuity}.  Continuous one-dimensional inversion at a price strictly inside the Black--Scholes range gives the positive limit.  At the lower boundary, \(\BS(k,\delta)>(1-e^k)^+\) for every \(\delta>0\), so eventually the implied total variance is below \(\delta\).
+\end{proof}
+
+If one only has \(C_n\to1\) without a finite weak limit, the implied total variance tends to \(+\infty\).  In all boundary cases, inversion is degenerate and price accuracy does not yield a uniform volatility error bound.
+
+\begin{proposition}[The symmetric-baseline degeneration test]
+\label{prop:baseline-uv-degeneration}
+Let \(A\sim\rho_1\), fix \(\ell,\sigma_*\), and let \(\kappa_\varepsilon\) be a normalized heat-kernel approximate-identity family.  For every fixed quote \(x=(k,\tau)\),
+\begin{equation}\label{eq:baseline-uv-zero}
+ \rho_\varepsilon^A(x)\longrightarrow0\quad\text{in probability},
+ \qquad
+ C_\varepsilon(k,\tau)\longrightarrow(1-e^k)^+,
+ \qquad
+ \sigma_{\rm imp,\varepsilon}(k,\tau)\longrightarrow0
+ \qquad\text{under P1}.
+\end{equation}
+This conclusion is specific to \(\mathbb Q=\rho_1\), heat-kernel approximate identities and fixed level; it is not a general UV law.
+\end{proposition}
+
+\begin{proof}
+Fix a singular probability measure \(A\).  For \(\delta>0\), choose a compact zero-area set \(K\) with \(A(K)>1-\delta\), then an open \(U\supset K\) with \(\omega_0(U)<\eta\).  If \(f_\varepsilon(z)=\int\kappa_\varepsilon(z-y)A(\dd y)\), then
+\[
+ \int_{U^c}f_\varepsilon\,\dd\omega_0
+ \le\delta+\sup_{y\in K}\int_{U^c}\kappa_\varepsilon(z-y)\,\dd z
+ =\delta+o(1).
+\]
+Markov's inequality gives \(\omega_0\{f_\varepsilon>a\}\le\eta+\delta/a+o(1)\), so \(f_\varepsilon\to0\) in reference-area measure.  Translation invariance makes \(\mathbb P(f_\varepsilon(x)>a)\) independent of \(x\); Fubini and bounded convergence convert this spatial statement into convergence in probability at each fixed quote.  Boundedness of Black--Scholes then gives the price limit, and inversion at the lower boundary gives zero implied volatility.  Appendix~\ref{app:pricing-uv} records the full estimate.
+\end{proof}
+
+Here \(\mathbb E_{\rho_1}\rho_\varepsilon^A(x)=1/\omega_0(\Lambda)\) is compatible with convergence in probability to zero because this nonnegative family is not uniformly integrable.  Pointwise no-arbitrage inequalities in strike and calendar comparisons survive limits, but endpoint mean normalization need not: mass or mean can escape.  Full limiting call-curve compatibility requires additional tightness, moment or endpoint-closure conditions.

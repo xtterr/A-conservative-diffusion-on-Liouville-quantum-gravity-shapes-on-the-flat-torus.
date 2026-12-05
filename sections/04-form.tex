@@ -1,0 +1,159 @@
+\section{The fixed-area Dirichlet form}\label{sec:form}
+
+\begin{definition}[The covariance form and its cylinder core]\label{def:fixed-form}
+For cylinder functions \(F,G\in\cA\), define
+\begin{equation}\label{eq:fixed-form}
+ \fE(F,G)=2\sigma^2\int_{\cX_1}
+ \Cov_B(\nabla_BF,\nabla_BG)\,\rho_1(\dd B).
+\end{equation}
+The auxiliary form \(\fE_{\fm_1}\) has the same integrand with \(\fm_1=\tfrac12\rho_1\) in place of \(\rho_1\).  The domain \(D(\fE)\) is the closure of the cylinder core in the graph norm
+\(\fE_1(F,F)^{1/2}:=(\fE(F,F)+\|F\|_{L^2(\rho_1)}^2)^{1/2}\), once closability has been established.  The corresponding closed gradient is denoted \(\cD\), and its energy density is
+\[
+ \Gamma(F)(B)=\Var_B(\cD F(B)).
+\]
+\end{definition}
+
+For \(f=q(B(f_1),\ldots,B(f_n))\), the unprojected derivative is \(D_1f=\sum_iq_i f_i\).  Only its class modulo constants matters because
+\[
+ \Var_B(D_1f)=\inf_{c\in\R}B(|D_1f-c|^2).
+\]
+The radial-zero representative is obtained by subtracting \(B(D_1f)\).  This projection is essential in the following transfer argument.
+
+\begin{theorem}[Closability and explicit radial bounds]\label{thm:closable}
+The auxiliary form \(\fE_{\fm_1}\) is closable on its cylinder core in \(L^2(\fm_1)\), and hence \(\fE\) is closable in \(L^2(\rho_1)\).  More precisely, let \(\chi\in C_c^\infty((0,\infty))\) be nonzero and put \(F(A)=\chi(V)f(B)\).  With
+\[
+ a_\chi=\int_0^\infty V^{-1}\chi(V)^2\,\nu_0(\dd V),
+ \qquad
+ d_\chi=\int_0^\infty V\chi'(V)^2\,\nu_0(\dd V),
+ \qquad \nu_0(\dd V)=V^{-1}\dd V,
+\]
+one has \(0<a_\chi,d_\chi<\infty\) and
+\begin{equation}\label{eq:radial-two-sided}
+ c_1(\fE_{\fm_1}(f,f)+\|f\|^2)
+ \le E_{\mathrm{DS}}(F,F)
+ \le c_2(\fE_{\fm_1}(f,f)+\|f\|^2),
+\end{equation}
+where \(\|f\|=\|f\|_{L^2(\fm_1)}\) and
+\[
+ c_1=\min\{a_\chi,2\sigma^2d_\chi\},
+ \qquad c_2=\max\{a_\chi,2\sigma^2d_\chi\}.
+\]
+\end{theorem}
+
+\begin{proof}
+Write \(f(B)=p(B(g_1),\ldots,B(g_k))\), \(y_i=B(g_i)\), \(p_i=\partial_ip\), and \(b_f=B(D_1f)=\sum_ip_i y_i\).  Define
+\[
+ Q(v,x_1,\ldots,x_k)=\chi(v)p(x_1/v,\ldots,x_k/v).
+\]
+Then \(F(A)=Q(A(1),A(g_1),\ldots,A(g_k))\).  The profile is extended by zero at
+\(v=0\); since \(\chi\) is supported away from zero and infinity, only the
+smooth compactly supported branch is used.  If \(Q(v,x)\neq0\), \(v\) lies in the compact support of \(\chi\) and \(x/v\) lies in the compact support of \(p\); hence \(F\) satisfies both support conditions in the Dub\'edat--Shen cylinder kernel \cite[Definition 2.2, Equation (2.25) and Lemma 3.8]{DS22}.
+
+Direct differentiation gives
+\[
+ \partial_0Q=\chi'(V)f(B)-\frac{\chi(V)}Vb_f,
+ \qquad \partial_iQ=\frac{\chi(V)}Vp_i .
+\]
+Consequently
+\[
+ DF(A)=\chi'(V)f(B)+\frac{\chi(V)}V(D_1f-b_f).
+\]
+Using \(A=VB\) and \(B(1)=1\), we obtain the complete expansion
+\begin{align*}
+ A(|DF|^2)
+ ={}&V\chi'(V)^2f(B)^2
+ +2\chi(V)\chi'(V)f(B)(B(D_1f)-b_f)\\
+ &+\frac{\chi(V)^2}{V}
+ \bigl(B(|D_1f|^2)-2b_fB(D_1f)+b_f^2\bigr).
+\end{align*}
+The cross term vanishes identically because \(B(D_1f)=b_f\).  In the radial-zero representative \(b_f=0\), integration against
+\(\fm_0=\nu_0\otimes\fm_1\) therefore gives the exact identity
+\begin{equation}\label{eq:radial-identity}
+ E_{\mathrm{DS}}(F,F)
+ =a_\chi\fE_{\fm_1}(f,f)
+ +2\sigma^2d_\chi\|f\|_{L^2(\fm_1)}^2 .
+\end{equation}
+Equation \eqref{eq:radial-two-sided} follows immediately.
+
+Now let \(f_n\) satisfy \(f_n\to0\) in \(L^2(\fm_1)\) and
+\(\fE_{\fm_1}(f_n-f_m,f_n-f_m)\to0\).  Put \(F_n=\chi(V)f_n(B)\).  Then
+\[
+ \|F_n\|_{L^2(\fm_0)}^2
+ =\left(\int\chi^2\dd\nu_0\right)\|f_n\|_{L^2(\fm_1)}^2\to0,
+\]
+and the upper bound in \eqref{eq:radial-two-sided} shows that \(F_n\) is Cauchy for the full form.  Closability of the Dub\'edat--Shen form on the flat torus \cite[Lemma 3.8]{DS22} implies \(E_{\mathrm{DS}}(F_n,F_n)\to0\).  The lower bound yields \(\fE_{\fm_1}(f_n,f_n)\to0\), which is the closability criterion.  Multiplying the reference measure and form by two gives the statement for \(\fE\) on \(L^2(\rho_1)\).
+\end{proof}
+
+If one refuses to project the gradient, the correct identity contains an additional negative term
+\(-2\sigma^2a_\chi\int b_f^2\dd\fm_1\), and the lower bound above is unavailable.  The theorem therefore concerns the tangent covariance form, not an unprojected second moment.
+
+The closed gradient can be viewed in the direct integral of \(H_B=L^2(B)/\{\text{constants}\}\), with \(\|\zeta\|_{H_B}^2=\Var_B(\zeta)\).  With the induced direct-integral norm,
+\(\fE(F,F)=2\sigma^2\|\cD F\|_{\mathscr H}^2\); the factor \(2\sigma^2\) is not hidden in the fibre norm.  This operator formulation is used in the closure arguments below.
+
+\begin{theorem}[Markov property]\label{thm:markov}
+For every \(F\in D(\fE)\) and every \(1\)-Lipschitz \(h:\R\to\R\), \(h\circ F\in D(\fE)\) and
+\begin{equation}\label{eq:markov-contraction}
+ \fE(h\circ F,h\circ F)\le\fE(F,F).
+\end{equation}
+Moreover, \(|F|\in D(\fE)\), \(\cD|F|=s(F)\cD F\) with \(s(t)=\operatorname{sgn}(t)\) for \(t\neq0\) and \(s(0)=1\), and
+\begin{equation}\label{eq:absolute-energy}
+ \Gamma(|F|)=\Gamma(F)\quad\rho_1\text{-a.e.},
+ \qquad \fE(|F|,|F|)=\fE(F,F).
+\end{equation}
+Thus \((\fE,D(\fE))\) is a Dirichlet form.
+\end{theorem}
+
+\begin{proof}
+First let \(h\in C^1(\R)\) have \(|h'|\le1\), and let \(F\) be a cylinder function.  Ordinary finite-dimensional differentiation gives
+\[
+ D_1(h\circ F)(B,x)=h'(F(B))D_1F(B,x).
+\]
+At fixed \(B\), \(h'(F(B))\) is a scalar, not a function of \(x\).  It can therefore be taken outside the \(B\)-integral:
+\begin{equation}\label{eq:chain-gamma}
+ \Gamma(h\circ F)(B)
+ =h'(F(B))^2\Var_B(D_1F)
+ =h'(F(B))^2\Gamma(F)(B).
+\end{equation}
+This yields the contraction on the core.
+
+To extend it, choose cylinder \(F_n\to F\) in \(L^2\) with \(D_1F_n\to\cD F\) in \(\mathscr H\).  Lipschitz continuity gives \(h(F_n)\to h(F)\) in \(L^2\).  After taking an almost-everywhere convergent subsequence,
+\[
+ h'(F_n)D_1F_n-h'(F)\cD F
+ =h'(F_n)(D_1F_n-\cD F)+(h'(F_n)-h'(F))\cD F\to0
+\]
+in \(\mathscr H\), by boundedness and dominated convergence.  Since \(\cD\) is closed,
+\(\cD(h\circ F)=h'(F)\cD F\), and \eqref{eq:chain-gamma} extends to the closure.
+
+For the absolute value, choose \(H\in C^\infty(\R)\) with \(|H'|\le1\), \(H(0)=0\), \(H'(0)=1\), \(H'(y)=\operatorname{sgn}(y)\) for \(|y|\ge2\), and \(\sup_y|H(y)-|y||=C_H<\infty\).  Set \(h_\varepsilon(t)=\varepsilon H(t/\varepsilon)\).  Then
+\[
+ \sup_t|h_\varepsilon(t)-|t||\le C_H\varepsilon,
+ \qquad h_\varepsilon'(t)\to s(t),
+\]
+and \(s(t)^2=1\) for every \(t\), including \(t=0\).  The functions \(h_\varepsilon(F)\) converge to \(|F|\) in \(L^2\), while their gradients form a Cauchy sequence in \(\mathscr H\) by dominated convergence.  Closedness gives \(\cD|F|=s(F)\cD F\).  Since \(s(F(B))\) is scalar at fixed \(B\), the variance calculation gives \eqref{eq:absolute-energy}.  No preliminary assertion that \(\cD F=0\) on \(\{F=0\}\) is needed.
+
+Finally, a general \(1\)-Lipschitz \(h\) is mollified to smooth \(1\)-Lipschitz \(h_n\) converging uniformly to \(h\).  The sequence \(h_n(F)\) is bounded in the Hilbert graph norm and converges to \(h(F)\) in \(L^2\).  A weakly convergent subsequence and lower semicontinuity of the closed form give \eqref{eq:markov-contraction}.  Constants have zero gradient and belong to the domain because \(\rho_1\) is finite, so the value \(h(0)\) causes no difficulty.
+\end{proof}
+
+\begin{theorem}[Regularity, strong locality, and the associated diffusion]\label{thm:regular}
+Let \(S=\supp\rho_1\).  The form \((\fE,D(\fE))\) on \(L^2(S,\rho_1)\) is regular, quasi-regular, local and strongly local, and its continuous cylinder algebra is a special standard core.  In particular, it has an associated \(\rho_1\)-symmetric Hunt diffusion with continuous sample paths, unique in the usual Dirichlet-form equivalence sense \cite[Theorems 4.5.1 and 7.2.1--7.2.2]{FOT11}.
+\end{theorem}
+
+\begin{proof}
+The set \(S\) is a compact metric space and \(\rho_1\) is a finite Borel, hence Radon, measure.  The continuous cylinder algebra \(\cA\) contains constants and separates points: if \(B\neq B'\), some continuous test function separates them, and approximation by smooth functions gives a smooth separator.  Stone--Weierstrass therefore implies that \(\cA\) is uniformly dense in \(C(S)\).  Since \(S\) is compact, \(C_c(S)=C_0(S)=C(S)\); no radial compact-support localization remains on the slice.  Finite measure turns uniform density into \(L^2\)-density, while graph density is the definition of the closure.  Together with Theorem \ref{thm:markov}, this proves regularity.
+
+For completeness, the quasi-regularity conditions can also be checked directly.  The constant sequence of compact sets \(F_k=S\) is a nest, because the subspace of domain elements vanishing off \(S\) is the whole domain.  Continuous cylinder functions are graph-norm dense and are their own quasi-continuous versions.  Finally, choose \(\{\phi_j\}\subset C^\infty(\Lambda)\) dense in \(C(\Lambda)\).  The coordinates \(u_j(B)=B(\phi_j)\) separate points of \(S\), are continuous, and satisfy
+\[
+ \fE(u_j,u_j)=2\sigma^2\int\Var_B(\phi_j)\,\rho_1(\dd B)
+ \le2\sigma^2\|\phi_j\|_\infty^2<\infty .
+\]
+Thus the countable quasi-continuous separation condition holds with empty exceptional set.
+
+For locality, use the centered representative
+\(\mathring D_BF=\cD F-B(\cD F)\bone\).  It satisfies the Leibniz rule on cylinder functions.  If \(F,G\) have disjoint compact supports, choose finitely many measure coordinates \(L_n(B)=(B(\phi_1),\ldots,B(\phi_n))\) whose images of the two supports are disjoint.  Otherwise, compactness and a diagonal limit would produce a common point of the two supports.  Pull back disjoint smooth finite-dimensional cutoffs \(\chi_F,\chi_G\).  Then \(F=F\chi_F\), \(G=G\chi_G\), and \(\chi_F\chi_G=0\).  The product rule shows that every term in \(\Cov_B(\nabla_BF,\nabla_BG)\) vanishes, so \(\fE(F,G)=0\).  Locality extends from a regular core to the full domain by the general extension theorem \cite[Theorem 3.1.2]{FOT11}.
+
+For strong locality, suppose \(G=c\) on a neighbourhood of \(\supp F\).  Then \(\supp F\) and \(\supp(G-c)\) are disjoint, so locality gives \(\fE(F,G-c)=0\).  Constants have zero energy, and Cauchy--Schwarz gives \(\fE(F,c\bone)=0\).  Hence \(\fE(F,G)=0\).
+
+Finally, for compact \(K\subset S\) and open \(U\supset K\), finite measure-coordinate separation and a smooth bump \(a\) provide \(\chi=a\circ L_n\in\cA\) with \(0\le\chi\le1\), \(\chi=1\) on \(K\), and \(\chi=0\) off \(U\).  Together with smooth normal-contraction closure and the two density properties, this is a special standard core.  The regular strongly local Dirichlet-form correspondence now gives the stated diffusion.
+\end{proof}
+
+The compact slice simplifies the nest and support arguments, but compactness alone does not prove closability, Markovianity, locality, or strong locality.  Those steps are respectively Theorems \ref{thm:closable} and \ref{thm:markov} and the covariance calculations above.

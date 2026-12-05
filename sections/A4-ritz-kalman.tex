@@ -1,0 +1,82 @@
+\section{Ritz--Kalman implementation and calibration}\label{app:kalman}
+
+This appendix records an implementable approximation to the fixed-area forecasting statements.  It is an engineering closure, not a new Markov or spectral theorem, and no numerical market test is executed.
+
+\subsection{Ritz projection: coefficients versus observation coordinates}
+Choose centered cylinder functions \(u_1,\ldots,u_N\), and set
+\[
+ S_{N,ij}=\langle u_i,u_j\rangle_{\rho_1},
+ \qquad E_{N,ij}=\fE(u_i,u_j).
+\]
+For \(u_i(B)=B(f_i)-\rho_1(B(f_i))\),
+\begin{equation}\label{eq:kalman-energy}
+ E_{N,ij}=2\sigma^2\int\Cov_B(f_i,f_j)\,\rho_1(\dd B).
+\end{equation}
+Assume \(S_N\) invertible.  If \(F=\sum_i a_iu_i\) is expanded in function coefficients \(a\in\mathbb R^N\), the Galerkin generator and semigroup are
+\begin{equation}\label{eq:kalman-ritz}
+ A_N^{\rm coef}=-S_N^{-1}E_N,
+ \qquad D_N^{\rm coef}(h)=e^{-hS_N^{-1}E_N}.
+\end{equation}
+The eigenpairs used for coefficient-space spectral approximation are those of \(S_N^{-1}E_N\).
+
+If instead the filter state is the vector of observation coordinates \(x=(u_1(C),\ldots,u_N(C))^{\mathsf T}\), the corresponding matrices are
+\begin{equation}\label{eq:kalman-state-matrix}
+ A_N^{\rm state}=-E_NS_N^{-1},
+ \qquad D_N(h):=e^{-hE_NS_N^{-1}}.
+\end{equation}
+The two orderings are transposes after accounting for symmetry and must not be interchanged.  They coincide when \(S_N=I\).  The state convention \eqref{eq:kalman-state-matrix} is the one used below, for which \(\Cov(x)=S_N\) and the covariance closure \(S_N-D_N(h)S_ND_N(h)^{\mathsf T}\) is compatible with the Ritz energy.
+
+The variational direction remains \(\lambda_1\le\lambda_{N,1}\) for the smallest Ritz Rayleigh quotient.  Ritz approximation gives no certified lower bound on \(\lambda_1\); the rigorous positive lower bound is \(c_{\rm gap}\).
+
+\subsection{State-space and Kalman recursions}
+Let \(x_n\in\mathbb R^N\) be observation-coordinate states at calendar times \(t_n\), let \(\bar x\) be their stationary mean, and let \(\Delta h_n\) be the internal-time step.  The approximation is
+\begin{align}
+ x_{n+1}&=\bar x+D_n(x_n-\bar x)+\eta_{n+1},
+ \qquad D_n=e^{-\Delta h_nE_NS_N^{-1}},\notag\\
+ y_n&=H_{\rm obs}x_n+\varepsilon_n,
+ \qquad \varepsilon_n\sim N(0,R_{\rm obs}),
+ \qquad Q_n=S_N-D_nS_ND_n^{\mathsf T}.
+ \label{eq:kalman-state}
+\end{align}
+In an orthonormal Ritz eigenbasis, coordinate \(r\) is AR(1) with coefficient \(e^{-\lambda_{N,r}\Delta h_n}\); in the single-mode closure its innovation variance is \(v_r(1-e^{-2\lambda_{N,r}\Delta h_n})\).  A general finite observation of the full measure-valued state need not itself be Markov, so this is explicitly a Gaussian state-space closure.
+
+Writing \(P\) for filter covariance, the prediction step is
+\[
+ x_{n+1|n}=\bar x+D_n(x_{n|n}-\bar x),
+ \qquad P_{n+1|n}=D_nP_{n|n}D_n^{\mathsf T}+Q_n.
+\]
+The observation update uses
+\[
+ K_{n+1}=P_{n+1|n}H_{\rm obs}^{\mathsf T}
+ (H_{\rm obs}P_{n+1|n}H_{\rm obs}^{\mathsf T}+R_{\rm obs})^{-1},
+\]
+\[
+ x_{n+1|n+1}=x_{n+1|n}+K_{n+1}(y_{n+1}-H_{\rm obs}x_{n+1|n}),
+ \qquad
+ P_{n+1|n+1}=(I-K_{n+1}H_{\rm obs})P_{n+1|n}.
+\]
+An internal-time \(h\)-step forecast uses \(\bar x+D_N(h)(x_{n|n}-\bar x)\).  A real-time calendar forecast uses the current level only, through \(h=\delta/V_{t_n}\).
+
+\subsection{Internal-clock and parameter calibration}
+Fix the observation tests, mollifier and grid, and observe the external level \(V_t\) together with the shape.  The exact increment and its real-time and offline approximations are
+\begin{equation}\label{eq:kalman-clock}
+ \Delta H_n=\int_{t_n}^{t_{n+1}}V_u^{-1}\,\dd u,
+ \qquad
+ \Delta\widehat H_n^{\,\rm live}=\frac{\Delta t_n}{V_{t_n}},
+ \qquad
+ \Delta\widehat H_n^{\,\rm off}
+ =\frac{\Delta t_n}{2}(V_{t_n}^{-1}+V_{t_{n+1}}^{-1}).
+\end{equation}
+With the internal-time calibration convention, the geometric-noise estimator uses the accumulated internal-time increment \(\Delta\widehat H\), not elapsed calendar time:
+\begin{equation}\label{eq:kalman-sigma}
+ \widehat\sigma^2
+ =\frac{[\log V]_t}{4\,\Delta\widehat H}
+ \approx
+ \frac{\sum_n(\log V_{t_{n+1}}-\log V_{t_n})^2}
+ {4\sum_n\Delta\widehat H_n}.
+\end{equation}
+Here \(\widehat\sigma\) is the geometric noise strength, not market implied volatility.
+
+On an approximately stationary segment, estimate \(S_N,E_N\) and the observed autocovariances.  A single-mode rate can be estimated from \(-\Delta^{-1}\log\widehat\rho_F(\Delta)\), or by regression of \(\log\widehat a_F(h)\) over a selected internal-time window.  Such a rate is observable-specific, not automatic identification of \(\lambda_1\).  Multimode fitting, variation of \(N\), window sensitivity and out-of-sample residuals are diagnostics, not rigorous gap certificates.
+
+Report clock error, projection error and sampling error separately.  The general MSE bounds are \eqref{eq:forecast-mse}--\eqref{eq:forecast-energy-mse}; the single-mode bound in Remark~\ref{rem:forecast-single-mode} retains that mode's own rate \(\lambda\) and must not be replaced by the reversed \(\lambda_1\)-inequality.

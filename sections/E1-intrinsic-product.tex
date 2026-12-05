@@ -1,0 +1,258 @@
+\section{Proof of the intrinsic product identification}\label{app:product}
+
+Throughout this appendix, \(E=\mathbb R\times S\), \(S=\supp\rho_1\), and the
+area coordinates are \((x,b)=(\log A(1),A/A(1))\).  Put
+\(a=\lambda/\sigma^2\), \(w(x)=e^{-x-ae^x}\), and
+\[
+ m(\dd x,\dd b)=e^xw(x)\,\dd x\,\fm_1(\dd b),
+ \qquad n(\dd x,\dd b)=w(x)\,\dd x\,\fm_1(\dd b).
+\]
+The measures \(m,n\) are equivalent, locally finite and fully supported.  The
+algebraic tensor core is \(\mathscr T=C_c^\infty(\mathbb R)\odot\cA\).
+
+\subsection{Area energy and zero-damping closure}
+\begin{lemma}[The area-cylinder identity]\label{lem:area-product-energy}
+For every area cylinder \(U\),
+\begin{equation}\label{eq:app-area-product}
+ \mathcal E_o(U)=2\sigma^2\int|\partial_xU|^2\,\dd n
+ +\int_{\mathbb R}\fE_{\fm_1}(U(x,\cdot),U(x,\cdot))w(x)\,\dd x .
+\end{equation}
+Moreover, the minimal closure exists at zero damping and is a regular
+strongly local Dirichlet form.
+\end{lemma}
+
+\begin{proof}
+Write \(U(A)=P(x,y)\) with \(y_j=b(f_j)\).  Along measure coordinates,
+\(D_Ax=v^{-1}\mathbf1\) and \(D_Ay_j=v^{-1}(f_j-y_j)\).  Hence
+\[
+ D_AU=v^{-1}\Bigl(P_x+\sum_jP_j(f_j-y_j)\Bigr),\qquad
+ A(|D_AU|^2)=v^{-1}\bigl(|P_x|^2+\Var_b(\sum_jP_jf_j)\bigr).
+\]
+The cross term vanishes because \(b(f_j-y_j)=0\).  Substitution into the
+minimal area form gives \eqref{eq:app-area-product}, and polarization gives
+the bilinear version.
+
+At zero damping, localize on a compact mass annulus and compare with a
+positive-damping form.  If \(F_j\to0\) in \(L^2(m_0)\) and their area
+gradients are Cauchy, then for every smooth annulus cutoff \(\chi\),
+\(D_A(\chi F_j)=\chi D_AF_j+F_j\chi'(v)\mathbf1\) is Cauchy: the second term
+is controlled by \(\sup(v|\chi'|^2)\|F_j\|_{m_0}^2\).  Positive-damping
+closability gives zero limiting gradient on each annulus; a countable
+exhaustion proves it globally.  The same cutoffs provide the Markov and
+regularity arguments.  Thus no global positive-damping integrability is
+silently used at zero damping.
+\end{proof}
+
+\subsection{The common core, Hardy estimate and completed domain}
+\begin{lemma}[Common tensor core]\label{lem:common-tensor-core}
+The space \(\mathscr T\) is a graph core for both the original area form and
+the preform \eqref{eq:app-area-product} on \(L^2(n)\).
+\end{lemma}
+
+\begin{proof}
+For inclusion, multiply a shape profile by a smooth compactly supported cutoff
+that equals one on its actual coordinate box; the resulting area profile is a
+valid Dub\'edat--Shen cylinder.  For density, fix an area profile \(P\) and
+radial and shape cutoffs \(\eta,\zeta\) equal to one on the supports of
+interest.  On a larger rectangle, periodically extend the cutoff profile.
+Periodic mollification gives \(P_\delta\) with
+\(\|P-P_\delta\|_{C^1}\to0\) as \(\delta\downarrow0\), by uniform continuity of
+the function and its first derivatives.  Next choose finite Fourier sums
+\(P_{\delta,N}\) with \(\|P_\delta-P_{\delta,N}\|_{C^1}\to0\): after
+\((1-\Delta)^k\) integration by parts, the Fourier coefficients decay faster
+than \(|l|^{-2k}\), and taking \(2k\) larger than the rectangle dimension plus
+one makes the coefficient and first-derivative tails absolutely summable.
+Multiplying by \(\eta\zeta\) expresses every summand as a finite real tensor
+in \(\mathscr T\).
+
+On the original compact rectangle, the resulting function and first-derivative
+errors are \(O(\delta)\).  By the area-coordinate formula
+\(A(|D_AU|^2)=v^{-1}(|P_x|^2+\Var_b(\sum_jP_jf_j))\), these errors control both
+the radial and angular energy.  Explicitly, the energy error is bounded by a
+constant times
+\[
+ n(I\times S)\Bigl[1+\Bigl(\sum_j\|f_j\|_\infty\Bigr)^2\Bigr]\delta^2,
+\]
+and the two \(L^2\) errors are bounded by constants times
+\(m(I\times S)\delta^2\) and \(n(I\times S)\delta^2\), respectively.  The
+constants depend only on the fixed cutoffs and test functions.  Letting
+\(\delta\downarrow0\) proves graph density in both norms.
+\end{proof}
+
+\begin{lemma}[Logarithmic radial Hardy estimate]
+\label{lem:radial-hardy}
+For every \(U\in\mathscr T\),
+\begin{equation}\label{eq:app-radial-hardy}
+ \|U\|_n^2\le\frac{2}{\sigma^2}\mathcal E_o(U).
+\end{equation}
+Consequently, the original extended domain and the completion of
+\(\mathscr T\) under \eqref{eq:app-area-product} coincide as function spaces.
+\end{lemma}
+
+\begin{proof}
+Since \(-w'=(1+ae^x)w\ge w\), integration by parts and Cauchy--Schwarz give
+\[
+ \int|U|^2\,\dd n
+ \le2\int U\partial_xU\,\dd n
+ \le2\|U\|_n\|\partial_xU\|_n,
+\]
+hence \eqref{eq:app-radial-hardy}.  This is not the shape spectral gap: the
+joint measure has infinite mass and constants are not in \(L^2(n)\).
+
+If \(u\) belongs to the original extended domain, approximate its defining
+sequence by \(\mathscr T\) with summable graph errors.  Hardy controls the
+sequence in \(L^2(n)\); an almost-everywhere convergent subsequence has limit
+\(u\), with energy preserved.  Conversely, a core sequence converging in the
+new graph norm has a subsequence that serves as an original extended-domain
+sequence.  Both inclusions therefore hold, including the radial endpoints.
+The closedness of the two lifted gradient graphs identifies the completed
+space with
+\[
+ \{U\in L^2(w\,\dd x;D(\fE)):\partial_xU
+ \in L^2(w\,\dd x;L^2(\fm_1))\}.
+\]
+Radial truncation, mollification in \(L^2(\dd x;D(\fE))\), and approximation
+by simple \(D(\fE)\)-valued functions prove density of \(\mathscr T\) in the
+latter space.
+\end{proof}
+
+\subsection{Revuz measure and the actual inverse-clock process}
+\begin{lemma}[The time-changed form]\label{lem:inverse-clock-form}
+The PCAF \(H_t=\int_0^tV_u^{-1}\dd u\) has Revuz measure \(n\), with full
+quasi-support.  The inverse-clock Hunt process has the closed form and domain
+from Lemma~\ref{lem:radial-hardy}.
+\end{lemma}
+
+\begin{proof}
+On a living path, \(V\) is continuous and bounded away from zero and infinity
+on compact time intervals, so \(H\) is continuous and strictly increasing.
+For nonnegative compactly supported continuous \(f\), symmetry and Tonelli
+give
+\[
+ t^{-1}\mathbb E_m\int_0^{t\wedge\tau}f(A_u)\,\dd H_u
+ =\int fe^{-x}\Bigl(t^{-1}\int_0^tP_u^o1\,\dd u\Bigr)\,\dd m
+ \longrightarrow\int f\,\dd n .
+\]
+The bracket lies in \([0,1]\) and tends to one \(m\)-a.e.  Thus \(n\) is the
+Revuz measure; it is Radon on compact mass annuli and does not charge
+capacity-zero sets.  Its quasi-support is full: a domain function vanishing
+\(n\)-a.e. is the zero element of the original extended domain, and \(H\)
+grows immediately from every living initial point.
+
+The full-quasi-support time-change theorem
+\cite[Theorem 6.2.1 and Equation (6.2.22)]{FOT11}, together with the inverse
+PCAF form-domain identification
+\cite[Theorems 5.2.2 and 5.2.15]{ChenFukushima12}, gives the stated form and
+extended domain.  The inverse \(\Theta_s=H^{-1}(s)\) is continuous and
+strictly increasing, with \(\Theta_s'=R_s\), and preserves the living Hunt
+paths.  The joint-capacity comparison uses radial cutoffs.  Let \(\chi\) be smooth,
+supported in a compact mass annulus and equal to one on a smaller annulus.
+For an open set \(O\) and a domain function \(u\ge1\) on \(O\), Leibniz gives
+\[
+ Q(\chi u)\le2Q(u)+4\sigma^2\int|\chi'|^2|u|^2\,\dd n .
+\]
+On the support of \(\chi\), \(m\) and \(n\) have positive upper and lower
+bounds.  Thus the added term is controlled by either graph norm.  Applying
+this estimate from the original and time-changed sides shows that zero
+capacity in either graph implies zero capacity in the other, and countable
+annuli exhaust the state space.  Hence the same joint q.e. convention can be
+used throughout.
+\end{proof}
+
+\subsection{The independent radial process}
+Define \(D_s=e^{2\sigma W_s-2\sigma^2s}\) and
+\begin{equation}\label{eq:app-radial-explicit}
+ r_s=\frac{vD_s}{1+2\lambda v\int_0^sD_u\,\dd u},\qquad X_s=\log r_s .
+\end{equation}
+It\^o's formula gives
+\[
+ \dd r=2\sigma r\,\dd W-2\lambda r^2\dd s,
+ \qquad
+ \dd X=2\sigma\,\dd W-(2\sigma^2+2\lambda e^X)\dd s .
+\]
+The denominator is at least one, so there is no finite-time endpoint in
+either direction.  Moreover, \(W_s/s\to0\) implies
+\(0<\int_0^\infty r_s\,\dd s<\infty\) almost surely.  Restarting the explicit
+formula at stopping times gives a continuous strong Markov process.
+
+\begin{lemma}[Radial form association]\label{lem:radial-form-association}
+The process \(X\) in \eqref{eq:app-radial-explicit} is associated with the
+closure of \(Q_r(h)=2\sigma^2\int|h'|^2w\,\dd x\) on \(C_c^\infty\).
+\end{lemma}
+
+\begin{proof}
+On \(I_j=(-j,j)\), take the Riesz representative \(u_j\) of \(f\) in
+\(H_0^1(I_j)\) for \(Q_r+\alpha\langle\cdot,\cdot\rangle_w\).  The weak equation
+is \((wu_j')'=w(\alpha u_j-f)/(2\sigma^2)\), so \(u_j\) is a classical \(C^2\)
+solution with zero endpoint values.  If \(\xi_j\) is the first exit from
+\(I_j\), It\^o's formula applied to \(e^{-\alpha s}u_j(X_s)\) up to
+\(t\wedge\xi_j\), followed by \(t\to\infty\), gives
+\[
+ u_j(x)=\mathbb E_x\int_0^{\xi_j}e^{-\alpha s}f(X_s)\,\dd s
+ \qquad(x\in I_j).
+\]
+The zero extensions of these \(u_j\) are graph projections of the global form
+resolvent onto \(H_0^1(I_j)\).  The nested subspaces are dense in the global
+graph because they contain all compactly supported smooth functions, so the
+projections converge to the global resolvent.  On the other hand,
+\(\xi_j\uparrow\infty\) almost surely and \(|f|/\alpha\) supplies a common
+bound, hence the probabilistic interval resolvents converge pointwise to the
+full probabilistic resolvent.
+
+The two global resolvents therefore agree \(w\,dx\)-a.e.  Integrating against
+compactly supported continuous test functions shows that the Laplace
+transforms of the semigroup pairings agree for every \(\alpha>0\).  Both
+pairings are continuous: one by path continuity and bounded convergence, the
+other by \(L^2\)-strong continuity.  Setting \(z=e^{-s}\) and using density of
+polynomials, or the cited resolvent-uniqueness argument, identifies the full
+transition kernels.
+\end{proof}
+
+\subsection{Product comparison and exceptional path laws}
+Take \(X\) from Lemma~\ref{lem:radial-form-association} and an independent
+fixed-area diffusion \(C\).  The independent product \((X,C)\) has energy
+\[
+ Q_r(h)\|f\|_{\fm_1}^2+\|h\|_w^2\fE_{\fm_1}(f,f)
+\]
+on single tensors.  The skew-product theorem \cite[Theorem 2.1]{LiYing16}
+applies with identity clock and Revuz measure \(w\,dx\), so the tensor core
+is a core of the independent product.  Its closed form and domain are exactly
+those of the inverse-clock process.
+
+By the uniqueness of symmetric Hunt processes associated with the same
+regular form \cite[Theorem 4.2.8]{FOT11}, there is a common properly
+exceptional set outside which the full transition kernels agree.  The shape
+construction exception and the original clock exception are included after
+radial-cutoff capacity tests.  Borel properly exceptional envelopes are
+chosen using \cite[Theorems 4.2.1(ii) and 4.1.1]{FOT11}.  This deterministic
+set is denoted \(N\).
+
+For each good initial pair, equality of transition kernels gives equality of
+finite-dimensional distributions at rational times.  Continuous paths and a
+monotone-class argument give equality on the full continuous-path
+\(\sigma\)-algebra, proving the joint kernel in
+Theorem~\ref{thm:intrinsic-product}.  The shape marginal and the conditional
+law given the entire radial path follow immediately.  Integration over
+correlated initial coordinates gives a mixture of product kernels, not an
+assertion of unconditional independence.
+
+\subsection{The fixed-mass trace}
+Finally, fix \(x_0=\log v\) and \(J=(x_0-1,x_0+1)\).  For an absolutely
+continuous radial function \(h\),
+\[
+ |h(x_0)|^2\le2|h(z)|^2+2|J|\int_J|h'|^2\,\dd x
+\]
+for every \(z\in J\).  Averaging in \(z\), integrating in \(b\), and using
+\(\inf_{\bar J}w>0\) yield
+\[
+ \|U(x_0,\cdot)\|_{\fm_1}^2
+ \le c_{x_0,a,\sigma}(\|U\|_n^2+Q(U)).
+\]
+The full-domain distribution derivative is treated on almost every shape
+section using radial test functions and Fubini.  If \(U\ge1\) on an open set
+\(O\), the continuous one-dimensional representative satisfies the same
+inequality on every open radial section.  Consequently,
+\((\delta_{x_0}\otimes\rho_1)(O)\le c_{x_0,a,\sigma}\operatorname{Cap}_{Q,1}(O)\).
+Taking open covers proves \((\delta_{x_0}\otimes\rho_1)(N)=0\) for each fixed
+\(v>0\).  This is the source of the fixed-mass stationary-shape conclusion;
+it is not an unjustified Fubini step through a jointly exceptional set.

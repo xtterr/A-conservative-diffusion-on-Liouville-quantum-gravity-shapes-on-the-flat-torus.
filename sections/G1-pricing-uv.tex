@@ -1,0 +1,54 @@
+\section{Compatibility and ultraviolet constructions}\label{app:pricing-uv}
+
+\subsection{The Strassen coupling hypotheses}
+The finite-horizon argument uses only adjacent probability laws with finite first moments, equal means and increasing convex order.  Strassen's Theorem 8 supplies, for each adjacent pair \((\mu_i,\mu_{i+1})\), a joint law \((X,Y)\) with those marginals and \(\mathbb E[Y\mid X]=X\) \cite{Strassen65}.  These kernels are composed on the Polish space \([0,\infty)\), yielding a finite Markov martingale.  No infinite-horizon tightness or continuous-time embedding is invoked.
+
+The normalized-forward convention is essential.  If the actual initial forward is \(F_0\) and the discount factor is \(D(0,\tau)\), divide terminal values by \(F_0\) and call prices by \(DF_0\) before applying the theorem.  The endpoint conditions \(c(0+)=1\) and \(c(+\infty)=0\) require, respectively, the normalized forward mean and zero residual value at arbitrarily long strikes.  These are additional compatibility constraints, not tightness or uniform-integrability statements about any approximating sequence.
+
+If only a finite strike window is quoted, an additional full-curve extension must be selected before using this equivalence.  The window alone cannot identify extreme-strike tails or decide whether such an extension exists.
+
+\subsection{Tail estimates for the alternating-annulus counterexample}
+Let \(G_n\) be a two-dimensional centered Gaussian increment whose covariance is \(\varepsilon_n^2I\) up to the chosen heat-time convention.  For every fixed \(0<a<b<\infty\), the radial density and Gaussian tail give
+\[
+ \mathbb P(|G_n|\le r_{n+1})
+ \le C(r_{n+1}/\varepsilon_n)^2,
+ \qquad
+ \mathbb P(|G_n|>r_n)
+ \le C\exp[-c(r_n/\varepsilon_n)^2].
+\]
+With \(\varepsilon_n=\sqrt{r_nr_{n+1}}\),
+\[
+ \frac{r_{n+1}}{\varepsilon_n}=\sqrt{\frac{r_{n+1}}{r_n}}\to0,
+ \qquad
+ \frac{r_n}{\varepsilon_n}=\sqrt{\frac{r_n}{r_{n+1}}}\to\infty .
+\]
+Thus the mass in the alternating annulus \(D_n\) tends to one.  Periodized heat-kernel images outside the local chart have the same exponential smallness, so the normalized resolved density differs from \(h|_{D_n}/Z\) by \(o(1)\).  The two positive effective-variance limits are \(\sigma_*^2\ell/Z\) and \(2\sigma_*^2\ell/Z\), and strict monotonicity in total variance makes the corresponding prices different.
+
+If calibration is allowed to vary with resolution, an even simpler obstruction is to take the uniform shape and alternate \(\ell_n\) between two different positive constants.  Each resolution is compatible with its own GBM, but the prices do not converge.  This second example is not used for the stronger fixed-calibration proposition.
+
+\subsection{Spatial measure degeneration to zero}
+The estimate behind Proposition~\ref{prop:baseline-uv-degeneration} is as follows.  Regularity of a singular probability measure \(A\) provides, for every \(\delta>0\), a compact zero-area set \(K\) with \(A(K)>1-\delta\).  Outer regularity of \(\omega_0\) provides open \(U\supset K\) with \(\omega_0(U)<\eta\), and one may shrink \(U\) so that \(d(K,U^c)>0\).  Since \(f_\varepsilon\ge0\) and \(\int f_\varepsilon\,\dd\omega_0=1\),
+\[
+ \int_{U^c}f_\varepsilon(z)\,\dd z
+ =\int_{K^c}\int_{U^c}\kappa_\varepsilon(z-y)\,A(\dd y)\,\dd z
+ +\int_K\int_{U^c}\kappa_\varepsilon(z-y)\,\dd z\,A(\dd y) .
+\]
+The first term is at most \(A(K^c)<\delta\); the second tends to zero uniformly for \(y\in K\) because \(U^c\) is at positive distance from \(K\) and the heat kernel is an approximate identity.  Consequently,
+\[
+ \omega_0\{f_\varepsilon>a\}
+ \le\omega_0(U)+a^{-1}\int_{U^c}f_\varepsilon\,\dd\omega_0
+ \le\eta+\delta/a+o(1).
+\]
+Letting \(\varepsilon\downarrow0\), then \(\eta,\delta\downarrow0\), proves \(\omega_0\{f_\varepsilon>a\}\to0\) for every \(a>0\).
+
+For a fixed quote \(x\), translation invariance of \(\rho_1\) makes \(\mathbb P(f_\varepsilon(x)>a)\) independent of \(x\).  With \(M=\omega_0(\Lambda)\), Fubini gives
+\[
+ \mathbb P(f_\varepsilon(x)>a)
+ =\mathbb E\frac{\omega_0\{z:f_\varepsilon(z)>a\}}M\longrightarrow0
+\]
+by bounded convergence.  The random variables \(\BS(k,\tau\sigma_*^2\ell f_\varepsilon)\) are bounded by one, so expectations converge to \(\BS(k,0)=(1-e^k)^+\).  At the lower boundary, for every \(\delta>0\), the implied total variance is eventually below \(\delta\).  This proves the special zero limit without asserting any fixed-shape or arbitrary-\(\mathbb Q\) analogue.
+
+The same argument shows why the mean need not converge: the spatial sets carrying most of the convolution mass shrink in reference area while their amplitude grows.  Boundedness of Black--Scholes, rather than any moment convergence of effective variance, is what controls the prices.
+
+\subsection{Closure of no-arbitrage inequalities}
+For arbitrary \(K_1,K_2>0\) and \(\theta\in(0,1)\), convexity inequalities, monotonicity and calendar comparisons are preserved by pointwise limits.  They are closed conditions.  In contrast, \(c_n(0+)=1\) and \(c_n(+\infty)=0\) can fail in the limit through mass or mean escape.  A limiting full call curve therefore needs additional endpoint, tightness or first-moment controls before the Strassen compatibility theorem can be applied.

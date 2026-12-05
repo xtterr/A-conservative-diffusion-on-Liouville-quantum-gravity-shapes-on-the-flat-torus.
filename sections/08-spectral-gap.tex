@@ -1,0 +1,181 @@
+\section{Spectral gap and exponential ergodicity}\label{sec:gap}
+
+This section completes the first part by upgrading qualitative ergodicity to a
+uniform intrinsic-time \(L^2\) contraction.  Throughout, write
+\(g=\gamma^2\in(0,4)\).  Let \((T_t)_{t\ge0}\) be the shape semigroup on
+\(L^2(\rho_1)\), and define
+\begin{equation}\label{eq:gap-definition}
+ \lambda_1=\inf\Bigl\{\fE(F,F):F\in D(\fE),\
+ \int F\,\dd\rho_1=0,\ \|F\|_{L^2(\rho_1)}=1\Bigr\}.
+\end{equation}
+The proof uses the continuous normalized GMC law, not a finite-spectral chain.
+Finite coordinates enter only through Gaussian dual test functions.
+
+\begin{theorem}[Uniform Poincar\'e inequality and positive spectral gap]
+\label{thm:positive-gap}
+For every \(0<g<4\), there are a random trace constant \(H=H(B)\) and
+deterministic numbers \(\theta>0\) and
+\(J=\log\E e^{\theta H}<\infty\), constructed in
+Lemmas~\ref{lem:frostman-moment} and \ref{lem:random-trace}, such that
+\begin{equation}\label{eq:gap-poincare}
+ \Var_{\rho_1}(F)\le c_{\rm gap}^{-1}\fE(F,F),
+ \qquad
+ c_{\rm gap}:=\frac{\theta}{\max\{2,J\}}>0,
+\end{equation}
+first for every smooth shape cylinder \(F\) and then for every
+\(F\in D(\fE)\).  Consequently
+\begin{equation}\label{eq:gap-lower}
+ \lambda_1\ge c_{\rm gap}>0 .
+\end{equation}
+The constants depend on \(g\) and the torus geometry, but not on \(F\) or on
+the number of dual Gaussian coordinates.  No optimal constant or a bound
+uniform as \(g\uparrow4\) is asserted.
+\end{theorem}
+
+\begin{proof}[Proof: main line]
+We use the four technical inputs collected in Appendix~\ref{app:gff}; the
+GMC moment input is Bertacco's fixed-order local ball-moment theorem
+\cite[Propositions 2.2 and 2.4, Equation (2.5)]{Bertacco23}.
+
+\emph{1. A normalized logarithmic trace constant with an exponential moment.}
+Put \(A=2+g/2\) and \(\xi(q)=Aq-gq^2/2\), where the deterministic constant
+\(A\) is not an area measure.  Lemma~\ref{lem:gmc-ball-moments} supplies
+\(\E M(B(x,r))^q\le C_qr^{\xi(q)}\) for every fixed \(q<4/g\), together with
+the required positive and negative total-mass moments.  Choose
+\(1<p<4/g\) and \(a>0\) with \(2+ap<\xi(p)\), which is possible because
+\(\xi(1)=2\) and \(\xi'(1)=2-g/2>0\).  For the normalized shape \(B=M/W\),
+Lemmas~\ref{lem:frostman-moment}--\ref{lem:random-trace} give a random
+constant \(H\ge1\), depending on \(B\), such that
+\begin{equation}\label{eq:gap-trace-summary}
+ \|h\|_{L^2(B)}^2\le H\|\nabla h\|_{L^2(\omega_0)}^2
+ \quad\text{for every smooth mean-zero }h,
+ \qquad J=\log\E e^{\theta H}<\infty .
+\end{equation}
+The point is the logarithmic layer-cake improvement: the probability bound
+\(B(B(x,r))\le1\) prevents a linear Frostman loss, and Cauchy--Schwarz for
+\(K_M/W\) uses no independence.
+
+\emph{2. Directional derivatives place the random weight on the dual side.}
+For a cylinder \(F\), let \(U_F(\phi_0)=F(\cB(\phi_0))\), set
+\(u=\nabla_BF-B(\nabla_BF)\) and
+\(\Gamma_F=2\sigma^2B(u^2)\).  Then
+\(\E_\mu\Gamma_F=\fE(F,F)\), and
+Lemma~\ref{lem:dual-ibp} yields
+\begin{equation}\label{eq:gap-direction-summary}
+ |D_hU_F|^2\le H\Gamma_F\|h\|_{\cH}^2
+\end{equation}
+for every smooth mean-zero Cameron--Martin direction \(h\).
+
+\emph{3. Finite-coordinate Gaussian duality.}  Let \(G\) be a centered
+Hermite polynomial in \(z_1,\ldots,z_n\), write
+\(N=-\Delta_z+z\cdot\nabla_z\) for the finite-dimensional
+Ornstein--Uhlenbeck number operator, and put \(v=N^{-1}G\).  Conditional on
+the independent remaining field, the GMC is multiplied by a smooth Wick
+weight in the selected coordinates.  Thus the sliced integration by parts in
+Lemma~\ref{lem:dual-ibp} is legitimate without assuming a global Malliavin
+domain inclusion, and gives
+\begin{equation}\label{eq:gap-dual-summary}
+ \E[U_FG]=\E\sum_{i=1}^nD_{h_i}U_F\,\partial_i v,
+ \qquad
+ |\E[U_FG]|^2\le \E\Gamma_F\;\E[H|\nabla_zv|^2].
+\end{equation}
+Here \(N\) is not the shape generator and \(v\) need not be a shape cylinder.
+
+\emph{4. Entropy and the exact OU spectral identity.}  For
+\(Z=|\nabla_zv|^2\), Lemma~\ref{lem:ou-entropy} combines Gibbs variational
+duality, the dimension-free Gaussian logarithmic Sobolev estimate and the
+commutator \(\partial_iN=(N+1)\partial_i\).  If \(\E G^2=1\), then
+\begin{align}
+ \theta\E[HZ]
+ &\le \Ent(Z)+J\E Z\notag\\
+ &\le 2\E\|\nabla^2v\|_{\rm HS}^2+J\E|\nabla v|^2\notag\\
+ &\le\max\{2,J\}\E G^2=\max\{2,J\}.
+ \label{eq:gap-entropy-summary}
+\end{align}
+Since centered finite-coordinate Hermite polynomials are dense in
+\(L^2_0(\mu)\), taking normalized dual tests in
+\eqref{eq:gap-dual-summary} proves \eqref{eq:gap-poincare} on the cylinder
+core.  Finally, the domain is the graph-norm closure of that core; approximating
+in \(\fE(F,F)+\|F\|_2^2\) extends the inequality to \(D(\fE)\).  Taking the
+infimum in \eqref{eq:gap-definition} gives \eqref{eq:gap-lower}.
+\end{proof}
+
+The next three statements combine the positive gap with the spectral theorem.
+All times are internal shape times.
+
+\begin{corollary}[Exponential contraction of every centered observable]
+\label{cor:gap-fast}
+For every \(F\in L^2(\rho_1)\) with \(\int F\,\dd\rho_1=0\) and every
+\(t\ge0\),
+\begin{equation}\label{eq:gap-fast}
+ \|T_tF\|_{L^2(\rho_1)}
+ \le e^{-\lambda_1t}\|F\|_{L^2(\rho_1)}
+ \le e^{-c_{\rm gap}t}\|F\|_{L^2(\rho_1)} .
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Irreducibility identifies the zero eigenspace with the constants.  On its
+orthogonal complement the spectrum of the nonnegative generator \(-L\) lies
+in \([\lambda_1,\infty)\).  The spectral theorem and
+Theorem~\ref{thm:positive-gap} give both inequalities.
+\end{proof}
+
+\begin{corollary}[The short-time certificate for a single observable]
+\label{cor:gap-slow}
+For every centered nonzero \(F\in D(\fE)\), set
+\(R(F)=\fE(F,F)/\|F\|_{L^2(\rho_1)}^2\).  Then
+\(R(F)\ge\lambda_1\ge c_{\rm gap}\) and, for every \(t\ge0\),
+\begin{equation}\label{eq:gap-slow}
+ \|T_tF\|_2^2\ge \|F\|_2^2\bigl(1-2tR(F)\bigr).
+\end{equation}
+In particular, \(\|T_tF\|_2^2\ge\|F\|_2^2/2\) whenever
+\(t\le(4R(F))^{-1}\).
+\end{corollary}
+
+\begin{proof}
+The first inequality is Rayleigh--Ritz together with
+Theorem~\ref{thm:positive-gap}.  If \(\nu_F\) is the spectral measure of
+\(-L\) for \(F\), then
+\(\|T_tF\|_2^2=\int e^{-2\lambda t}\nu_F(\dd\lambda)\) and
+\(\fE(F,F)=\int\lambda\,\nu_F(\dd\lambda)\).  The elementary bound
+\(e^{-x}\ge1-x\) proves \eqref{eq:gap-slow}.
+\end{proof}
+
+\begin{corollary}[Exclusion of the zero-gap slow-observable family]
+\label{cor:gap-no-slow-family}
+The following two properties are equivalent:
+\begin{enumerate}[label=(\roman*)]
+\item \(\lambda_1=0\);
+\item for every \(\tau>0\), there is a centered nonzero
+\(F\in D(\fE)\), possibly depending on \(\tau\), such that
+\(\|T_tF\|_2^2\ge\tfrac12\|F\|_2^2\) for all \(t\in[0,\tau]\).
+\end{enumerate}
+Since \(\lambda_1>0\), property (ii) does not occur.  More precisely, at
+\(\tau_*=\log2/\lambda_1\), every centered \(F\in L^2(\rho_1)\) satisfies
+\(\|T_{\tau_*}F\|_2^2\le\tfrac14\|F\|_2^2\).
+\end{corollary}
+
+\begin{proof}
+If \(\lambda_1=0\), Rayleigh--Ritz supplies \(F\) with
+\(R(F)<(4\tau)^{-1}\), and Corollary~\ref{cor:gap-slow} gives (ii).
+Conversely, if \(\lambda_1>0\), Corollary~\ref{cor:gap-fast} at
+\(\tau=\log2/\lambda_1\) contradicts (ii).  The final display is the same
+contraction evaluated at \(\tau_*\).
+\end{proof}
+
+\begin{remark}[Scope of exponential ergodicity]\label{rem:gap-scope}
+Corollary~\ref{cor:gap-fast} is an intrinsic-time \(L^2(\rho_1)\) statement.
+It is not a calendar-time rate: the random clock \(H_t\) of
+Theorem~\ref{thm:clock} requires a separate physical-time analysis.  The
+intrinsic product theorem gives the process identification, while
+Section~\ref{sec:survival-mixing} gives the zero-damping survival-conditioned
+rates and their positive-damping reparameterization.  Nor does it give an
+optimal mixing rate, pathwise convergence, or a terminal fixed-area shape as
+internal time tends to infinity.  A central limit theorem is not developed in
+this paper.
+The short-time certificate concerns a chosen observable; it does not identify
+volatility clustering or any market time-series property.  Since \(H\ge1\),
+\(J\ge\theta\), so the quantitative bound satisfies \(c_{\rm gap}\le1\); it is
+not intended as a calibrated numerical forecasting rate.
+\end{remark}

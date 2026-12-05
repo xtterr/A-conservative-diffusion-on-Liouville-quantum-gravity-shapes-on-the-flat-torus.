@@ -1,0 +1,107 @@
+\section{Non-convergence of the fixed-area and SRF shapes}\label{sec:nonconvergence}
+For a nonconstant smooth \(f\), define
+\[
+ \mathscr V_f(B)=\Var_B(f),
+ \qquad \kappa_f=\int\mathscr V_f(B)\,\rho_1(\dd B).
+\]
+Subcritical GMC is atomless and fully supported \cite[Section 2]{RV14}.  If \(\mathscr V_f(B)=0\), the continuous function \(f-B(f)\) must vanish on the support of \(B\), contradicting nonconstancy of \(f\).  Hence
+\begin{equation}\label{eq:kappa-positive}
+ \mathscr V_f(B)>0\quad\rho_1\text{-a.e.},
+ \qquad 0<\kappa_f\le\|f\|_\infty^2<\infty .
+\end{equation}
+
+Throughout, \(C\) denotes the fixed-area diffusion and \(\widetilde C_s=B_{\Theta_s}\) denotes the time-changed SRF shape.  We first prove the result for \(C\) alone and then transfer it using Theorem~\ref{thm:intrinsic-product}.
+
+\begin{lemma}[Fukushima decomposition for a linear shape coordinate]
+\label{lem:fixed-area-fukushima}
+For \(u_f(B)=B(f)\), one has \(u_f\in D(L)\), and the fixed-area diffusion admits, quasi-everywhere and hence in its \(\rho_1\)-stationary realization,
+\begin{equation}\label{eq:fixed-area-fukushima}
+ u_f(C_s)-u_f(C_0)=\int_0^sLu_f(C_r)\,\dd r+M_s^f,
+ \qquad
+ [M^f]_s=4\sigma^2\int_0^s\mathscr V_f(C_r)\,\dd r .
+\end{equation}
+Here \(M^f\) is the continuous martingale additive functional of the fixed-area process.  It is not the martingale \(N^f\) in the SRF time-change formula \eqref{eq:internal-shape}.
+\end{lemma}
+
+\begin{proof}
+Theorem~\ref{thm:generator-identification} gives \(u_f\in D(L)\).  Fukushima's decomposition for a regular symmetric Dirichlet form and its continuous martingale additive functional, together with the carré-du-champ identification, gives the displayed decomposition \cite[Theorems 4.2.3 and 5.1.1--5.1.3]{FOT11}.  Finally,
+\(\fE(u_f,u_f)=2\sigma^2\int\mathscr V_f\,\dd\rho_1\) identifies the quadratic-variation additive functional as \(4\sigma^2\int_0^s\mathscr V_f(C_r)\,\dd r\).  More generally, the bilinear carré-du-champ identity determines the state-dependent density \(4\sigma^2\mathscr V_f(C_r)\), not merely the total energy.  This is independent of any process identification with SRF.
+\end{proof}
+
+\begin{theorem}[Almost-sure non-convergence of the fixed-area shape]
+\label{thm:nonconvergence}
+Start \(C\) from \(\rho_1\), so it is stationary.  For each fixed nonconstant smooth \(f\),
+\begin{equation}\label{eq:nonconvergence}
+ \liminf_{s\to\infty}C_s(f)<\limsup_{s\to\infty}C_s(f)
+ \qquad\text{almost surely}.
+\end{equation}
+Consequently, \(C_s\) almost surely does not converge weakly in \(\cP(\Lambda)\) as \(s\to\infty\).
+\end{theorem}
+
+\begin{proof}
+Put \(Y_s=C_s(f)\) and suppose \(E=\{\lim_{s\to\infty}Y_s\text{ exists and is finite}\}\) has positive probability.  The event \(E\) is shift invariant.  For fixed \(u>0\) and \(\varepsilon>0\), stationarity makes
+\[
+ p_s=\mathbb P(E\cap\{|Y_{s+u}-Y_s|>\varepsilon\})
+\]
+independent of \(s\).  On \(E\), increments tend to zero, so bounded convergence gives \(p_s\to0\), hence \(p_s=0\).  Countably many times and path continuity then show that \(Y\) is almost surely constant on \(E\).
+
+By Lemma~\ref{lem:fixed-area-fukushima}, a constant path forces
+\[
+ 0=[Y]_u=[M^f]_u=4\sigma^2\int_0^u\mathscr V_f(C_r)\,\dd r .
+\]
+But \(\mathscr V_f(C_0)>0\) almost surely and the integrand is continuous, so the right side is strictly positive for sufficiently small \(u\).  Thus \(\mathbb P(E)=0\).  Weak convergence would imply convergence of every fixed coordinate, so one coordinate suffices for the final assertion.
+\end{proof}
+
+\begin{theorem}[Transfer to the original SRF shape]
+\label{thm:srf-nonconvergence}
+Take an initial law \(\eta\) with \(\eta(N)=0\), where \(N\) is the exceptional set in Theorem~\ref{thm:intrinsic-product}, and suppose its shape marginal is \(\rho_1\).  Independence of the initial level and shape is not required.  For each fixed nonconstant smooth \(f\), almost surely on the original SRF path,
+\[
+ \liminf_{t\uparrow\tau}B_t(f)<\limsup_{t\uparrow\tau}B_t(f).
+\]
+Thus \(B_t\) does not converge weakly as \(t\uparrow\tau\).  Moreover, its cluster set contains at least two points, and
+\[
+ [\widetilde M^f]_{\tau-}=\infty
+ \qquad\text{almost surely}.
+\]
+The path assertion can be taken simultaneously for a prescribed countable family of test functions.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:intrinsic-product}(ii), \(\widetilde C_\bullet=B_{\Theta_\bullet}\) has the law of the fixed-area diffusion started from \(\rho_1\).  Since \(H_t\) is continuous and strictly increases to infinity, \(t\uparrow\tau\) corresponds exactly to internal time tending to infinity, and the two parameterizations have the same tail cluster points.  Theorem~\ref{thm:nonconvergence} therefore gives the oscillation and cluster statements.  For a countable family, take the intersection of the countably many full-probability events.
+
+Lemma~\ref{lem:shape-qv} and the pathwise change of variables give
+\[
+ [\widetilde M^f]_t
+ =4\sigma^2\int_0^{H_t}\mathscr V_f(\widetilde C_u)\,\dd u .
+\]
+Proposition~\ref{prop:qv-diverges}, transferred through the same path-law identification, makes the integral diverge as \(H_t\to\infty\).  No substitution of a random time into a deterministic-time expectation is used for the path statement.
+\end{proof}
+
+\begin{proposition}[Relative compactness and multiple cluster points]
+\label{prop:clusters}
+In the stationary fixed-area process, \(\{C_s:s\ge0\}\) is almost surely relatively compact in \(\cP(\Lambda)\), with at least two cluster points as \(s\to\infty\).  Every sequence \(s_n\to\infty\) has a weakly convergent subsequence, but different subsequences need not have the same limit.
+\end{proposition}
+
+\begin{proof}
+Compactness and metrizability of \(\cP(\Lambda)\) give relative compactness and subsequential limits \cite[Chapters 1--2]{Billingsley99}.  A singleton cluster set would force convergence, contradicting Theorem~\ref{thm:nonconvergence}.
+\end{proof}
+
+\begin{proposition}[Quadratic variation]
+\label{prop:qv-diverges}
+In the stationary fixed-area process,
+\begin{equation}\label{eq:qv-expectation}
+ \E[M^f]_S=4\sigma^2\kappa_fS,
+ \qquad
+ [M^f]_\infty=4\sigma^2\int_0^\infty\mathscr V_f(C_s)\,\dd s=\infty
+ \qquad\text{almost surely}.
+\end{equation}
+Moreover, \(\limsup_{s\to\infty}\mathscr V_f(C_s)>0\) almost surely, so the shape cannot converge to a Dirac mass.
+\end{proposition}
+
+\begin{proof}
+Stationarity and Lemma~\ref{lem:fixed-area-fukushima} give the expectation.  For the pathwise statement, put \(v_s=\mathscr V_f(C_s)\) and suppose \(F_Q=\{\int_0^\infty v_s\,\dd s<\infty\}\) has positive probability.  With \(I_s=\int_s^{s+1}v_r\,\dd r\), shift invariance makes \(\E[\bone_{F_Q}I_s]\) independent of \(s\), while bounded convergence sends it to zero.  Hence \(\E[\bone_{F_Q}I_0]=0\), contradicting \(I_0>0\) almost surely.
+
+For the final claim, let \(E=\{v_s\to0\}\).  On \(E\), \(\int_s^{s+u}v_r\,\dd r\to0\) for every fixed \(u>0\).  The same shift-invariance and bounded-convergence argument gives \(\E[\bone_E\int_0^uv_r\,\dd r]=0\).  Since the latter integral is almost surely strictly positive, \(\mathbb P(E)=0\).  Nonnegativity of \(v_s\) shows that this is exactly \(\limsup v_s>0\).
+\end{proof}
+
+The non-convergence theorem concerns pathwise internal-time behavior.  It does not assert failure of fixed-time marginal convergence, and it is distinct from the survival-conditioned mixing in Section~\ref{sec:survival-mixing}.

@@ -1,0 +1,128 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{microtype}
+\linespread{1.40}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{
+ pdftitle={A conservative diffusion on Liouville quantum gravity shapes on the flat torus, with a finite-resolution implied-volatility bridge},
+ pdfauthor={Jiangtian Xie},
+ pdfsubject={Liouville quantum gravity, Dirichlet forms, spectral gap, survival-conditioned mixing and implied variance},
+ pdfkeywords={stochastic Ricci flow, Liouville quantum gravity, Gaussian multiplicative chaos, Dirichlet forms, spectral gap, survival-conditioned mixing, implied variance, option pricing}
+}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{assumption}[theorem]{Modeling Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Law}{Law}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Sec}{Sec}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\MSE}{MSE}
+\newcommand{\BS}{\mathrm{BS}}
+\newcommand{\dd}{\,d}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\fm}{\mathfrak m}
+\newcommand{\fE}{\mathfrak E}
+\newcommand{\bone}{\mathbf 1}
+\newcommand{\TODO}[1]{\textcolor{red}{\textbf{TODO:} #1}}
+
+\newtcolorbox{scopebox}{colback=blue!2,colframe=blue!35!black,boxrule=.4pt,arc=1mm,left=2mm,right=2mm,top=1mm,bottom=1mm}
+\newtcolorbox{programmebox}[1]{colback=gray!3,colframe=gray!55!black,boxrule=.35pt,arc=1mm,title=#1,fonttitle=\bfseries,left=2mm,right=2mm,top=1mm,bottom=1mm}
+
+\title{A conservative diffusion on Liouville quantum gravity shapes on the flat torus,\\with a finite-resolution implied-volatility bridge}
+\author{Jiangtian Xie\\
+School of Mathematical Sciences, Fudan University, Shanghai, China\\
+\texttt{24300180131@m.fudan.edu.cn}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct and analyze a conservative diffusion on normalized Liouville quantum gravity area measures on the flat torus.  A canonical polar decomposition separates total area from shape, and the induced fixed-area Dirichlet form yields a conservative, irreducible diffusion with invariant law \(\rho_1\), unique among invariant laws with an \(L^2(\rho_1)\) density.  For the minimal Dub\'edat--Shen area form, an intrinsic-time product theorem identifies the joint radial--shape law with a product kernel outside a common properly exceptional set.  It also identifies the shape marginal and the conditional shape law given the radial path, and covers every fixed-mass initial class with stationary shape law.  The fixed-area diffusion therefore has an exact SRF interpretation, including pathwise non-convergence before extinction and explicit living-branch calendar kernels.
+
+For the entire subcritical range \(0<g=\gamma^2<4\), the shape form satisfies a uniform Poincar\'e inequality and has a quantitative positive spectral-gap lower bound in terms of trace and GMC-moment constants.  Every centered \(L^2(\rho_1)\) observable contracts exponentially in internal time.  At zero SRF damping, fixed initial mass and nonstationary \(L^2\) initial shape densities, we determine the survival-conditioned physical-time shape density.  The killed clock has an exact Beta/Bessel Laplace transform, its conditional multiplier gives the optimal uniform contraction factor, and each initial density has a spectral-edge logarithmic decay rate.  A deterministic reparameterization extends these formulas to positive damping.
+
+For every fixed \(0<g<4\), a shrinking normalized GMC ball mass has fixed-threshold tail exponent \(A^2/(2g)\), where \(A=2+g/2\), and its complete positive-order moment spectrum is \(Ap-gp^2/2\) below \(p_*=A/g\) and \(A^2/(2g)\) at and above \(p_*\).  Deterministic moving thresholds \(t_\varepsilon\) with \(-L^{-1}\log t_\varepsilon\to\beta\in(0,\infty)\) have rate \((A-\beta)_+^2/(2g)\).  The statements are pointwise in \(g\), with no critical-limit or prefactor claim.
+
+At fixed ultraviolet resolution, a Black--Scholes mixture bridge under Modeling Assumption P1 gives exact and local implied-variance formulas.  Finite-horizon call curves admit a common nonnegative discounted martingale exactly when they have mean-one representations increasing in convex order.  A fixed-calibration alternating-annulus example shows that no universal UV limit exists.  Weak effective-total-variance convergence nevertheless gives price continuity, while the symmetric \(\mathbb Q=\rho_1\) heat-kernel baseline degenerates to intrinsic value and zero implied volatility.  These are finite-resolution compatibility and UV-obstruction statements, not a nondegenerate continuous tradable model.  No empirical market-data analysis, general-surface process theorem, central limit theorem, optimal spectral-gap constant or fixed-open-cell skewness theorem is reported.
+\end{abstract}
+
+\noindent\textbf{Keywords.} stochastic Ricci flow; Liouville quantum gravity; Gaussian multiplicative chaos; Dirichlet forms; spectral gap; survival-conditioned mixing; implied variance; option pricing.
+
+\tableofcontents
+
+\part{The shape diffusion and its quantitative ergodicity}
+\input{sections/01-intro}
+\input{sections/02-setup}
+\input{sections/03-polar}
+\input{sections/04-form}
+\input{sections/05-constrained}
+\input{sections/06-identification}
+\input{sections/07-nonconvergence}
+\input{sections/08-spectral-gap}
+\input{sections/09-survival-mixing}
+
+\part{From shape to market objects}
+\input{sections/08-vol}
+\input{sections/09-stylised}
+\input{sections/11-multifractal}
+\input{sections/12-prediction}
+\input{sections/13-pricing}
+\input{sections/10-open}
+
+\section*{Acknowledgments}
+\addcontentsline{toc}{section}{Acknowledgments}
+The author thanks Kimi, DeepSeek and ChatGPT for research assistance and for comments that helped improve the proofs, references and presentation of this work.  The author is responsible for the final manuscript.  No funding was received for this work.
+
+\clearpage
+\appendix
+\input{sections/A1-gff}
+\input{sections/A2-trace}
+\input{sections/A4-ritz-kalman}
+\input{sections/A3-numerics}
+\input{sections/E1-intrinsic-product}
+\input{sections/F1-survival-mixing}
+\input{sections/G1-pricing-uv}
+
+\input{references}
+
+\end{document}

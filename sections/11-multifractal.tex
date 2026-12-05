@@ -1,0 +1,67 @@
+\section{Multifractal diagnostics}\label{sec:multifractal}
+
+The invariant shape law inherits the local mass exponents of unnormalized GMC,
+but the observable quantities remain ball or cell masses rather than pointwise
+values of an interpolated surface.
+
+\begin{proposition}[Central multifractal branch]
+\label{prop:stylised-thick}
+For \(\alpha>0\), let
+\[
+ E_\alpha=\left\{x\in\Lambda:\
+ \lim_{r\downarrow0}
+ \frac{\log A(B(x,r))}{\log r}=\alpha\right\}.
+\]
+For each fixed \(q\in\R\) with \(|q|<2/\gamma\), the \(\rho_1\)-almost sure
+Hausdorff dimension on the quadratic branch is
+\begin{equation}\label{eq:stylised-spectrum}
+ \dim_{\mathrm H}E_{\alpha(q)}=2-\frac{\gamma^2q^2}{2},
+ \qquad
+ \alpha(q)=2+\frac{\gamma^2}{2}-\gamma^2q .
+\end{equation}
+Equivalently, on this branch,
+\[
+ f(\alpha)=2-\frac{(\alpha-2-\gamma^2/2)^2}{2\gamma^2},
+ \qquad f''(\alpha)=-\frac1{\gamma^2}.
+\]
+\end{proposition}
+
+\begin{proof}
+For a zero-mean field \(\phi_0\), write \(W=M_{\phi_0}(1)\) and
+\(A=M_{\phi_0}/W\).  Since \(0<W<\infty\) almost surely,
+\[
+ \frac{\log A(B(x,r))}{\log r}
+ =\frac{\log M_{\phi_0}(B(x,r))}{\log r}
+ -\frac{\log W}{\log r},
+\]
+and the last term tends to zero.  Normalization therefore leaves every local
+mass exponent unchanged.  The displayed central branch is the multifractal
+formalism for subcritical two-dimensional GMC; see
+\cite[Theorem 3.1 and Proposition 3.4]{Bertacco23} and \cite[Theorem 2.14]{RV14}.
+\end{proof}
+
+\begin{remark}[A cell-mass diagnostic]
+\label{rem:stylised-thick-test}
+Proposition~\ref{prop:stylised-thick} predicts spatial localisation for random
+measures, not a dated temporal shock.  For a diagnostic, use cells
+\(D_j^{(r)}\) of diameter and reference area comparable to \(r\) and \(r^2\),
+and define
+\[
+ Z_q(r)=\sum_j A(D_j^{(r)})^q .
+\]
+On the central branch,
+\[
+ \tau(q)=2(q-1)+\frac{\gamma^2}{2}q(1-q),
+ \qquad \alpha(q)=\tau'(q),
+ \qquad f(\alpha(q))=q\alpha(q)-\tau(q).
+\]
+Thus regression of \(\log Z_q(r)\) on \(\log r\) estimates effective scaling
+exponents.  Finitely many scales do not verify the almost-sure limiting
+spectrum.
+
+The scale \(r\) must remain above the native resolution of the quotation grid;
+below it, observed regularity is a property of the interpolator.  Since the
+continuum state is a measure, exponents must be estimated from ball or cell
+masses, never from powers of pointwise interpolated values.  This diagnostic
+remains unexecuted.
+\end{remark}

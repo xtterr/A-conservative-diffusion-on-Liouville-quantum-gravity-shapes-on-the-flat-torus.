@@ -1,0 +1,64 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{The geometric-volatility ansatz and its status}\label{sec:intro-ansatz}
+An implied volatility surface organizes option quotations in strike and maturity coordinates.  A geometric ansatz regards local proportional changes of volatility as changes of a two-dimensional Riemannian metric.  In its simplest conformal version one chooses a reference metric \(g_0\), a positive reference volatility \(\sigma_*\), and writes
+\begin{equation}\label{eq:intro-encoding}
+ g_t(x)=\left(\frac{\sigma_{\mathrm{imp}}(t,x)}{\sigma_*}\right)^2g_0(x),
+ \qquad x=(k,\tau).
+\end{equation}
+This is a modeling choice, not a consequence of option pricing.  The coordinates must be fixed before a geometric equation can be written; moving-forward coordinates require a separate transport layer.
+
+Bankol\'e and Nasir proposed stochastic differential geometry and Ricci-flow dynamics for financial market manifolds \cite{BN25}.  Dub\'edat and Shen constructed the measure-valued stochastic Ricci flow used here, without financial content \cite{DS22}.  We first analyze the normalized shape of that process and its associated fixed-area model, and only then examine what an explicit finite-resolution bridge can and cannot say about option prices.
+
+At the white-noise limit, the natural state is a random measure of normalized implied \emph{variance area}, not a pointwise implied volatility function.  The inverse of \eqref{eq:intro-encoding} requires a density that subcritical GMC almost surely does not possess \cite[Section 2]{RV14}.  Positivity is not static arbitrage-freeness.  Likewise, area closure distinguishes intrinsic noise from flat additive noise; the latter belongs to a different dynamic Liouville theory with a different gradient structure \cite{Garban20,ORW21}.
+
+\subsection{The Dub\'edat--Shen input and intrinsic product identification}\label{sec:intro-ds}
+Dub\'edat--Shen start from the Calabi inner product in a fixed conformal class and the LCFT measure.  Their construction uses GMC and Dirichlet forms and produces a measure-valued Markov diffusion for quasi-every initial condition \cite[Theorem 1.2 and Propositions 3.9--3.10]{DS22}.  The projected semimartingale equations concern integrals \(A_t(f)\), not pointwise substitutions into a classical SPDE \cite[Lemmas 3.12--3.14]{DS22}.
+
+\begin{scopebox}
+\textbf{Scope.}  The weak-solution theorem and every new analytic or probabilistic result in this paper concern the flat torus.  General compact surfaces are discussed only as an open direction; the modifications described by Dub\'edat--Shen are not promoted to a theorem here.
+\end{scopebox}
+
+Total mass is absorbed at zero in finite time for the parameters and initial-condition class used here \cite[Corollary 3.15]{DS22}.  The intrinsic clock is \(H_t=\int_0^tV_s^{-1}\dd s\), with inverse \(\Theta_s\).  Write \(B_t=A_t/V_t\) and \(\widetilde C_s=B_{\Theta_s}\), while \(C_s\) denotes the independently constructed fixed-area diffusion.
+
+Theorem~\ref{thm:intrinsic-product} proves that, for the minimal Dub\'edat--Shen area form, the joint internal-time law is a product kernel outside a deterministic properly exceptional set \(N\):
+\[
+ \operatorname{Law}^{\rm DS}_{vb}(R_\bullet,\widetilde C_\bullet)
+ =\operatorname{Law}^{r}_{v}(r_\bullet)\otimes
+ \operatorname{Law}^{C}_{b}(C_\bullet).
+\]
+The proof identifies the full time-changed form and domain, rather than merely matching a cylinder generator.  It gives the shape marginal and the conditional shape law given the entire radial path.  Every fixed \(v>0\) with \(B_0\sim\rho_1\) is included by a capacity trace.  Correlated initial laws produce mixtures of product kernels, not unconditional path independence.
+
+\subsection{Principal mathematical results}\label{sec:intro-obstructions}
+The fixed-area form is closable and Markov, its closure is regular and strongly local, and the associated diffusion is conservative and irreducible.  Its invariant law is \(\rho_1\), unique among invariant laws with an \(L^2(\rho_1)\) density.  The main quantitative conclusions are as follows.
+
+\begin{description}[leftmargin=1.8em,style=nextline]
+\item[Non-convergence and calendar kernels.]
+The stationary fixed-area shape has no weak path limit as internal time tends to infinity.  The product theorem transfers oscillation, multiple cluster points and divergent quadratic variation to the original SRF shape for every admitted initial law with shape marginal \(\rho_1\).  It also yields the living-branch calendar kernel \(K_\delta F(v,b)=\mathbb E_v^r[\mathbf1_{\{\delta<\tau^r\}}P^C_{h_\delta}F(b)]\); conditioning on future survival requires normalization by \(K_\delta1\).
+
+\item[Positive spectral gap.]
+For every \(0<g=\gamma^2<4\), Theorem~\ref{thm:positive-gap} proves a uniform Poincar\'e inequality and \(\lambda_1\ge c_{\rm gap}>0\).  The proof combines normalized logarithmic Frostman--Bessel trace control, finite-coordinate Gaussian duality and an OU entropy estimate.  Every centered \(L^2(\rho_1)\) observable contracts exponentially in internal time.  The lower bound is quantitative in trace and GMC-moment constants, not numerically optimal.
+
+\item[Survival-conditioned physical-time mixing.]
+At zero SRF damping, fixed \(v>0\) and nonstationary \(w\in L^2(\rho_1)\), Theorem~\ref{thm:radial-clock-laplace} gives the exact survival and killed-clock Laplace formulas.  The conditional multiplier \(\mathscr M_{v,t}\) has explicit algebraic decay.  Theorem~\ref{thm:survival-shape-mixing} gives the conditional shape density and its optimal uniform contraction factor, while Theorem~\ref{thm:survival-spectral-edge} gives each density's own spectral-edge logarithmic rate.  The formulas \(\mathscr M(a)^2\) and \(\mathscr M(2a)\) for the averaged-density norm and the path-conditional second moment are kept distinct.  Corollary~\ref{cor:positive-damping-reparameterization} extends the same conclusions to positive damping by deterministic reparameterization.
+
+\item[Complete shrinking-ball moment and threshold laws.]
+For every fixed \(0<g<4\), put \(A=2+g/2\), \(p_*=A/g\) and \(\alpha=A^2/(2g)\).  The fixed-threshold tail has rate \(\alpha\).  Every fixed positive moment has exponent \(Ap-gp^2/2\) for \(p<p_*\) and \(\alpha\) for \(p\ge p_*\).  Deterministic moving thresholds with \(-L^{-1}\log t_\varepsilon\to\beta\in(0,\infty)\) have rate \((A-\beta)_+^2/(2g)\).  These are pointwise-in-\(g\) statements; critical uniformity, prefactors and normalized negative moments are not included.
+\end{description}
+
+\subsection{The finite-resolution pricing bridge and its limits}\label{sec:intro-results}
+At fixed resolution, Modeling Assumption P1 exogenously specifies a level, reference volatility, kernel and conditional pricing law.  It produces a Black--Scholes mixture over effective variance and exact implied-volatility inversion, together with local three-moment and smile formulas and fixed-parameter ATM short-end behavior.  P1 is a quotation map, not an underlying asset model.
+
+The finite-horizon theorem characterizes when complete call curves come from a common nonnegative discounted martingale: mean-one call representations must increase in convex order.  A GBM example shows that the compatibility class is nonempty but does not identify an SRF asset.  A fixed-calibration alternating-annulus construction proves that no universal UV limit exists.  Nevertheless, weak convergence of effective total variance gives price continuity without uniform integrability.  The special \(\mathbb Q=\rho_1\) heat-kernel baseline instead converges to intrinsic value and zero implied volatility.  These results describe compatibility and UV obstructions, not a nondegenerate continuous tradable model.
+
+\subsection{What remains outside the results}\label{sec:intro-not}
+We do not compute an optimal or numerically explicit spectral-gap constant, a bound uniform as \(g\uparrow4\), or a central limit theorem.  Survival-conditioned mixing is established at zero damping and extended to positive damping by deterministic reparameterization, still at fixed initial mass and in the stated initial-density class; correlated random initial mass remains open.  Arbitrary prescribed initial shapes, other form extensions and general compact surfaces remain outside the product theorem.
+
+The normalized shrinking-ball results do not determine fixed-open-cell skewness or subexponential prefactors.  The pricing results do not supply a unique SRF asset, continuous-time or infinite-horizon implementation, automatic no-arbitrage, or a universal nondegenerate UV model.  No empirical market-data analysis is reported.
+
+The fixed-area diffusion is not a path conditioning of SRF.  The polar decomposition is a reference-measure change of variables, and the intrinsic product identification does not change that distinction.
+
+\subsection{Structure}\label{sec:intro-structure}
+Part~I contains the shape construction and quantitative dynamics.  Sections~\ref{sec:setup}--\ref{sec:form} fix the model and prove the polar decomposition and fixed-area form.  Section~\ref{sec:constrained} establishes conservation, invariance and irreducibility.  Section~\ref{sec:identification} proves the clock and intrinsic product theorems.  Section~\ref{sec:nonconvergence} proves fixed-area and SRF non-convergence.  Section~\ref{sec:gap} proves the positive spectral gap, and Section~\ref{sec:survival-mixing} establishes zero-damping survival-conditioned mixing together with its positive-damping reparameterization.
+
+Part~II passes from shape to market objects.  Section~\ref{sec:vol} fixes encoding and regularity obstructions.  Section~\ref{sec:stylised} treats symmetry, smile constraints and the complete shrinking-ball module.  Section~\ref{sec:multifractal} records the multifractal diagnostic.  Sections~\ref{sec:prediction} and \ref{sec:pricing} develop prediction and the P1 pricing bridge, and Section~\ref{sec:open} isolates the remaining problems.  Appendices~\ref{app:gff}--\ref{app:numerics} contain Gaussian, GMC, implementation and numerical inputs; Appendices~\ref{app:product}--\ref{app:pricing-uv} prove the product, survival-mixing and pricing-UV components.

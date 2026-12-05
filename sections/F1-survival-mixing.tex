@@ -1,0 +1,43 @@
+\section{Technical inputs for survival-conditioned mixing}\label{app:survival}
+
+\subsection{The bounded-density counterexample and a continuous edge}
+The counterexample in Remark~\ref{rem:no-uniform-gap-lower} uses the following fact: there is a bounded centered \(u\) with \(f_0=(T_1-e^{-\lambda_1}I)u\ne0\).  Otherwise bounded centered functions would be dense enough to force \(T_1=e^{-\lambda_1}I\) on the whole centered space.  Spectral injectivity of \(a\mapsto e^{-a}\) would then give
+\[
+ \fE(F,G)=\lambda_1(\langle F,G\rangle_{\rho_1}
+ -\rho_1(F)\rho_1(G)).
+\]
+Choose nonnegative continuous cylinder bumps about two distinct support points with disjoint supports.  Such points exist: a singleton support would make Borel recovery deterministic, contradicting positive variance of a nonconstant GFF coordinate.  The displayed candidate form is strictly negative on this pair, contradicting strong locality.  Markov contractivity keeps \(f_0\) bounded, and its gap-atom is zero.  Therefore \(1+\varepsilon f_0\) supplies the bounded nonstationary density with distance \(o(\mathscr M_{v,t}(\lambda_1))\).
+
+If an edge is atomless but \(\nu_f([b,b+h])\sim Ah^\beta\), the same Laplace calculation used for the clock gives the optional refinement
+\[
+ \|q_{v,w,t}-1\|_2\sim\mathscr M_{v,t}(b)
+ \frac{\sqrt{A\Gamma(1+\beta)}}
+ {[2d'(b)\log(1/x)]^{\beta/2}},
+ \qquad
+ d'(b)=\frac1{2\sigma^2\sqrt{1+2b/\sigma^2}} .
+\]
+The additional spectral-mass hypothesis is essential; it is not inferred from the spectral gap.
+
+\subsection{Weak convergence from a fixed good initial shape}
+Let \(F\) be a real continuous centered test on the compact support \(S\), and fix \(0<c<\lambda_1\).  Put \(U_r=e^{cr}T_rF\).  On the centered spectrum,
+\[
+ \|U_r'\|_2
+ =\|e^{cr}(c+L)T_rF\|_2
+ \le C_{c,\lambda_1}e^{-(\lambda_1-c)r}\|F\|_2 ,
+ \qquad r\ge1 .
+\]
+Thus \(G=|U_1|+\int_1^\infty|U_r'|\,\dd r\) belongs to \(L^2\), and the \(L^2\) fundamental theorem of calculus gives \(|U_r|\le G\) almost everywhere for every rational \(r\ge1\).  Consequently, off one \(\rho_1\)-null set \(D\), \(|P_r^CF|\le e^{-cr}G\) simultaneously for those rational times.
+
+The Hunt-kernel version of the form semigroup \cite[Theorem 4.2.3(i)]{FOT11} gives \(P_1^C\mathbf1_D=0\) and \(P_1^CG<\infty\) quasi-everywhere.  The Markov identity at time one then yields
+\[
+ |P_{1+r}^CF(b)|\le e^{-cr}P_1^CG(b)
+\]
+for every rational \(r\ge1\).  Path continuity and bounded convergence extend this to all real \(r\).  Hence, at good \(b\),
+\[
+ |P_s^CF(b)|\le K_{b,F,c}e^{-cs},
+ \qquad
+ K_{b,F,c}=e^{2c}\|F\|_\infty+e^cP_1^CG(b)<\infty .
+\]
+Integration against \(\pi_{v,t}\) bounds the conditional expectation by \(K_{b,F,c}\mathscr M_{v,t}(c)\).
+
+Finally, choose a countable uniformly dense family of continuous tests, center them, and take \(c=\lambda_1/2\).  The countable union of their shape-polar exceptions lifts to a joint-polar set by radial-band tensor capacity estimates.  Excluding that lift together with \(N\) gives convergence on the dense tests for every remaining pair, and uniform approximation extends it to every continuous test.  The fixed-mass trace in Appendix~\ref{app:product} again gives a \(\rho_1\)-full section for each \(v\).  The constants \(K_{b,F,c}\) depend on the test and the start, so no uniform transition-density bound or \(L^2\) density for \(\delta_b\) is claimed.

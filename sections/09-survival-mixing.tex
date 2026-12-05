@@ -1,0 +1,182 @@
+\section{Survival-conditioned mixing at a fixed physical time}\label{sec:survival-mixing}
+
+We first derive the formulas at zero SRF damping, \(\lambda_{\rm SRF}=0\); Corollary~\ref{cor:positive-damping-reparameterization} extends them to positive damping.  Fix \(v>0\) and an initial shape law \(w\rho_1\), where \(w\in L^2(\rho_1)\) is a probability density and \(w\ne1\) in \(L^2\).  The stationary choice \(w\equiv1\) is excluded because every random-clock mixture then remains \(\rho_1\) and gives no nontrivial relaxation.
+
+Write \(r_s=v\exp(2\sigma W_s-2\sigma^2s)\), \(D_s=\int_0^sr_u\,\dd u\), \(\tau^r=D_\infty\), and \(h_t=D^{-1}(t)\) for \(t<\tau^r\).  By Theorem~\ref{thm:intrinsic-product}(i), (iii) and (iv), for bounded \(F\) and bounded radial path weight \(U\),
+\begin{equation}\label{eq:survival-joint-clock}
+ \mathbb E_{v,w}[U(R)\mathbf1_{\{t<\tau\}}F(B_t)]
+ =\mathbb E_v^r[U(r)\mathbf1_{\{t<\tau^r\}}
+ \langle w,T_{h_t}F\rangle_{\rho_1}].
+\end{equation}
+This is a living-branch identity; no shape value is assigned at the cemetery.
+
+\subsection{Survival and the Laplace transform of the living clock}
+Define
+\[
+ S_v(t)=\mathbb P_v(t<\tau),\qquad
+ J_{v,a}(t)=\mathbb E_v[e^{-aH_t}\mathbf1_{\{t<\tau\}}],
+ \qquad
+ \mathscr M_{v,t}(a)=\frac{J_{v,a}(t)}{S_v(t)} .
+\]
+Thus \(\mathscr M_{v,t}\) is the Laplace transform of \(H_t\) conditional on survival.
+
+\begin{theorem}[The exact radial formulas]\label{thm:radial-clock-laplace}
+For all \(v,t>0\) and \(a\ge0\), put
+\[
+ x=\frac{v}{2\sigma^2t},\qquad
+ d(a)=\frac{\sqrt{1+2a/\sigma^2}-1}{2},\qquad
+ q_a=1+d(a),\qquad k(a)=\frac{\Gamma(q_a)}{\Gamma(2q_a)} .
+\]
+Then
+\begin{equation}\label{eq:survival-probability}
+ S_v(t)=1-e^{-x},
+\end{equation}
+and
+\begin{equation}\label{eq:clock-beta-integral}
+ J_{v,a}(t)=\frac{x^{q_a}}{\Gamma(q_a)}
+ \int_0^1e^{-xy}y^{q_a-1}(1-y)^{q_a-1}\,\dd y .
+\end{equation}
+Equivalently, \(J_{v,a}(t)=\sqrt{\pi x}\,e^{-x/2}I_{q_a-1/2}(x/2)\), where \(I_\nu\) is the modified Bessel function of the first kind.  Moreover,
+\begin{equation}\label{eq:clock-relative-bounds}
+ e^{-x}\le\frac{J_{v,a}(t)}{k(a)x^{q_a}}\le1,
+ \qquad
+ e^{-x}\le\frac{\mathscr M_{v,t}(a)}{k(a)x^{d(a)}}\le e^x .
+\end{equation}
+In particular, \(S_v(t)\sim x\), \(J_{v,a}(t)\sim k(a)x^{1+d(a)}\), and \(\mathscr M_{v,t}(a)\sim k(a)x^{d(a)}\) as \(t\to\infty\) at fixed \(v\).
+\end{theorem}
+
+\begin{proof}
+At zero damping, \(dV_t=2\sigma\sqrt{V_t}\,d\beta_t\), so the radial generator is \(2\sigma^2z\partial_{zz}\).  For \(q>0\), set \(u(h)=q/(1+2\sigma^2qh)\).  Then \(u'=-2\sigma^2u^2\), and It\^o's formula makes \(\exp[-u(t-s)V_s]\) a bounded martingale, including after absorption.  Hence
+\(\mathbb E_ve^{-qV_t}=e^{-vu(t)}\).  Letting \(q\to\infty\) gives
+\(\mathbb P_v(V_t=0)=e^{-v/(2\sigma^2t)}\).  This also proves that \(\tau=t\) has probability zero and that every finite-time survival event has positive probability.
+
+For \(J_{v,a}\), set \(j(h,z)=F(z/(2\sigma^2h))\).  The equation
+\(\partial_hj=2\sigma^2z j_{zz}-(a/z)j\) reduces to
+\[
+ F''+F'-q_a(q_a-1)x^{-2}F=0,
+ \qquad q_a=1+d(a).
+\]
+If \(I(x)=\int_0^1e^{-xy}y^{q_a-1}(1-y)^{q_a-1}\,\dd y\), differentiating \(e^{-xy}y^{q_a}(1-y)^{q_a}\) gives zero boundary term and
+\[
+ xI''+(2q_a+x)I'+q_aI=0 .
+\]
+Thus \(F=x^{q_a}I/\Gamma(q_a)\) satisfies the ODE.  Substitution \(z=xy\) shows \(0\le F\le1\), \(F(0+)=0\), and \(F(x)\to1\) as \(x\to\infty\) by a Gamma majorant.  Moreover,
+\[
+ \int_0^1[y(1-y)]^{q_a-1}\,\dd y
+ =\frac{\Gamma(q_a)^2}{\Gamma(2q_a)},
+\]
+which gives \(F(x)\le k(a)x^{q_a}\).
+
+Fix \(0<\varepsilon<t\) and stop at \(t-\varepsilon\) or the first exit from \((\eta,n)\).  It\^o's formula makes \(e^{-aH_s}j(t-s,V_s)\) a martingale up to that stop.  An upper exit has value at most one and probability at most \(v/n\); a lower exit has value at most \(k(a)(\eta/(2\sigma^2\varepsilon))^{q_a}\).  Remove \(n\), then \(\eta\), and finally \(\varepsilon\).  On \(t<\tau\), the last factor tends to one; on \(\tau<t\), it eventually vanishes; and \(\tau=t\) has probability zero.  Dominated convergence yields the Beta formula.  The choice \(a=0\) is valid throughout and gives \(J_{v,0}=S_v\).
+
+For the Bessel check, put \(u=2y-1\) in the Beta integral and expand \(e^{-xu/2}\).  Odd terms cancel, while
+\[
+ \int_{-1}^1u^{2m}(1-u^2)^{q_a-1}\,\dd u
+ =\frac{\Gamma(m+1/2)\Gamma(q_a)}{\Gamma(m+q_a+1/2)} .
+\]
+Using \(\Gamma(m+1/2)/(2m)!=\sqrt\pi/(4^mm!)\) gives exactly
+\(J_{v,a}=\sqrt{\pi x}\,e^{-x/2}I_{q_a-1/2}(x/2)\).  At \(a=0\), \(I_{1/2}(z)=\sqrt{2/(\pi z)}\sinh z\), recovering \(1-e^{-x}\).
+\end{proof}
+
+As required, \(d(0)=0\), \(q_0=1\), and \eqref{eq:clock-beta-integral} reduces to \(J_{v,0}=S_v\), while \(\mathscr M_{v,t}(0)=1\).  The Bessel expression gives the same identity.
+
+\begin{corollary}[Positive damping by deterministic reparameterization]
+\label{cor:positive-damping-reparameterization}
+Let \(\lambda>0\) and \(u_\lambda(t)=(e^{2\lambda t}-1)/(2\lambda)\).  If \(V^{(0)}\) is the zero-damping radial process, then
+\[
+ V_t^{(\lambda)}=e^{-2\lambda t}V^{(0)}_{u_\lambda(t)}
+\]
+has the positive-damping radial law, and on survival \(H_t^{(\lambda)}=H^{(0)}_{u_\lambda(t)}\).  Consequently, with the superscript \((\lambda)\) for the positive-damping quantities,
+\[
+ S_v^{(\lambda)}(t)=S_v^{(0)}(u_\lambda(t)),\qquad
+ J_{v,a}^{(\lambda)}(t)=J_{v,a}^{(0)}(u_\lambda(t)),\qquad
+ \mathscr M_{v,t}^{(\lambda)}(a)=\mathscr M_{v,u_\lambda(t)}^{(0)}(a).
+\]
+Thus Theorems~\ref{thm:radial-clock-laplace}--\ref{thm:survival-spectral-edge} extend to positive damping after replacing \(t\) by \(u_\lambda(t)\).  In particular, the spectral-edge logarithmic rate becomes
+\(\lim_{t\to\infty}t^{-1}\log\|q_{v,w,t}-1\|_2=-2\lambda d(b_f)\).
+\end{corollary}
+
+\begin{proof}
+It\^o's formula and \(u_\lambda'(t)=e^{2\lambda t}\) give
+\(\dd V_t^{(\lambda)}=-2\lambda V_t^{(\lambda)}\dd t+2\sigma\sqrt{V_t^{(\lambda)}}\,\dd\widetilde\beta_t\), where the time-changed martingale is a Brownian motion by its quadratic variation.  This is the positive-damping radial equation.  Survival and \(V_t^{(\lambda)}>0\) are equivalent to survival of \(V^{(0)}_{u_\lambda(t)}\), and
+\[
+ H_t^{(\lambda)}=\int_0^t e^{2\lambda s}V^{(0)}_{u_\lambda(s)}{}^{-1}\,\dd s
+ =H^{(0)}_{u_\lambda(t)} .
+\]
+The three clock identities follow immediately.  Since \(\log u_\lambda(t)\sim2\lambda t\) as \(t\to\infty\), the spectral-edge formula in Theorem~\ref{thm:survival-spectral-edge} gives the displayed logarithmic rate.
+\end{proof}
+
+\subsection{The conditional shape density and its optimal factor}
+Let \(\pi_{v,t}\) be the conditional law of \(H_t\) given \(t<\tau\), and define the Bochner operator integral \(\mathcal K_{v,t}=\int T_s\,\pi_{v,t}(\dd s)\).
+
+\begin{theorem}[Survival-conditioned shape mixing]
+\label{thm:survival-shape-mixing}
+Under the initial law above, the conditional law of \(B_t\) on \(t<\tau\) has \(L^2(\rho_1)\) density
+\begin{equation}\label{eq:conditional-shape-density}
+ q_{v,w,t}=\mathcal K_{v,t}w .
+\end{equation}
+If \(f=w-1\) and \(\nu_f\) is its spectral measure for \(-L\), then
+\begin{align}
+ \|q_{v,w,t}-1\|_2
+ &\le\mathscr M_{v,t}(\lambda_1)\|f\|_2,
+ \label{eq:conditional-shape-bound}\\
+ \|q_{v,w,t}-1\|_2^2
+ &=\int_{[\lambda_1,\infty)}\mathscr M_{v,t}(a)^2\,\nu_f(\dd a).
+ \label{eq:conditional-shape-spectrum}
+\end{align}
+For fixed \(v,t\), \(\mathscr M_{v,t}(\lambda_1)\) is the optimal uniform factor for this class of initial densities.  In particular,
+\(\mathscr M_{v,t}(\lambda_1)\sim k(\lambda_1)(v/(2\sigma^2t))^{d(\lambda_1)}\).
+\end{theorem}
+
+\begin{proof}
+Divide \eqref{eq:survival-joint-clock} by \(S_v(t)\) and use symmetry.  Strong continuity and contractivity justify the Bochner integral.  Since \(T_s1=1\), the centered part is \(\mathcal K_{v,t}f\), and the spectral gap gives \eqref{eq:conditional-shape-bound}.  The spectral theorem gives \(\mathcal K_{v,t}=\mathscr M_{v,t}(-L)\) and \eqref{eq:conditional-shape-spectrum} \cite[Theorem VIII.6]{ReedSimon}.
+
+For optimality, every band \([\lambda_1,\lambda_1+\delta]\) has nonzero centered spectral projection.  Approximate a unit vector from that band by bounded centered functions and use \(1+\varepsilon u\) as a genuine probability density.  The resulting ratio approaches \(\mathscr M_{v,t}(\lambda_1+\delta)\); let \(\delta\downarrow0\).
+\end{proof}
+
+A different second moment appears if the radial path is revealed:
+\begin{equation}\label{eq:conditional-path-second-moment}
+ \mathbb E_v^r[\|T_{h_t}f\|_2^2\mid t<\tau^r]
+ =\int\mathscr M_{v,t}(2a)\,\nu_f(\dd a)
+ \le\mathscr M_{v,t}(2\lambda_1)\|f\|_2^2 .
+\end{equation}
+This is not interchangeable with \eqref{eq:conditional-shape-spectrum}, which squares the averaged density.  Although \(\mathscr M(a)^2\le\mathscr M(2a)\), strict concavity gives \(d(2a)<2d(a)\), so the two formulas have different large-time orders.
+
+\begin{theorem}[The spectral edge for one initial density]
+\label{thm:survival-spectral-edge}
+For \(f=w-1\ne0\), put \(b_f=\inf\operatorname{supp}\nu_f\).  Then, for every \(\delta>0\),
+\begin{equation}\label{eq:survival-edge-bands}
+ \mathscr M_{v,t}(b_f+\delta)\sqrt{\nu_f([b_f,b_f+\delta])}
+ \le\|q_{v,w,t}-1\|_2
+ \le\mathscr M_{v,t}(b_f)\|f\|_2 .
+\end{equation}
+Consequently,
+\begin{equation}\label{eq:survival-edge-limit}
+ \lim_{t\to\infty}\frac{\log\|q_{v,w,t}-1\|_2}{\log t}=-d(b_f),
+ \qquad
+ \lim_{t\to\infty}\frac{\|q_{v,w,t}-1\|_2}{\mathscr M_{v,t}(b_f)}
+ =\|E(\{b_f\})f\|_2 .
+\end{equation}
+A positive lower bound at the exact order \(\mathscr M_{v,t}(\lambda_1)\) exists if and only if \(E(\{\lambda_1\})f\ne0\).
+\end{theorem}
+
+\begin{proof}
+Restrict \eqref{eq:conditional-shape-spectrum} to the edge band for the lower bound.  The logarithmic limit follows from \eqref{eq:clock-relative-bounds} after fixing \(\delta\), taking \(t\to\infty\), and then letting \(\delta\downarrow0\).  For \(a>b_f\), \(\mathscr M_{v,t}(a)/\mathscr M_{v,t}(b_f)\to0\); dominated convergence against \(\nu_f\) gives the normalized limit.
+\end{proof}
+
+\begin{remark}[No gap-order lower bound for every nonstationary density]
+\label{rem:no-uniform-gap-lower}
+There is a bounded centered \(u\) for which \(f_0=(T_1-e^{-\lambda_1}I)u\ne0\); otherwise the semigroup would be scalar on the centered space, contradicting locality of the fixed-area form.  For small \(\varepsilon\), \(w_0=1+\varepsilon f_0\) is a nonconstant bounded probability density with zero spectral-gap atom, and its distance is \(o(\mathscr M_{v,t}(\lambda_1))\).  Thus the uniform upper bound cannot be upgraded to a matching lower bound for every nonstationary density.  Appendix~\ref{app:survival} also records a continuous-edge refinement under an additional spectral-mass hypothesis.
+\end{remark}
+
+\begin{corollary}[Weak convergence for jointly quasi-every fixed initial shape]
+\label{cor:fixed-shape-survival}
+For every initial pair outside a joint polar set, the conditional law
+\(\int P_s^C(b,\cdot)\,\pi_{v,t}(\dd s)\) converges weakly to \(\rho_1\) as \(t\to\infty\).  Each fixed \(v>0\) again has a \(\rho_1\)-null exceptional section, equivalently a \(\rho_1\)-full set of good initial shapes.  This does not assign an \(L^2\) density to \(\delta_b\) or cover a prespecified exceptional \(b\).
+\end{corollary}
+
+\begin{proof}[Proof interface]
+For a continuous centered test \(F\) and \(0<c<\lambda_1\), spectral differentiation gives \(U_r=e^{cr}T_rF\) with an integrable \(L^2\) derivative.  Hunt-kernel versions then yield, at good \(b\), a finite constant \(K_{b,F,c}\), depending only on \(b,F,c\), for which \(|P_s^CF(b)|\le K_{b,F,c}e^{-cs}\).  Integrating against \(\pi_{v,t}\) gives decay \(\mathscr M_{v,t}(c)\).  A countable dense test family and lifted polar-set estimates prove weak convergence; see Appendix~\ref{app:survival}.
+\end{proof}
+
+These are fixed-physical-time, survival-conditioned statements.  They do not construct a terminal shape, and they are compatible with the pathwise non-convergence in Theorem~\ref{thm:srf-nonconvergence}.  Random initial mass correlated with shape and a stationary joint calendar-time law remain outside this section.
